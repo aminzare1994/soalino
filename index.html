@@ -2971,8 +2971,11 @@ function toggleSound(){
   }
 }
 
-/* دکمهٔ «بخوان» برای پایه‌های اول تا سوم: خواندن سؤال و گزینه‌ها با صدای فارسی دستگاه */
-function readBtnHtml(q,displayOpts,g){
+/* دکمهٔ «بخوان» برای پایه‌های اول تا سوم. کلاس اول صدای ضبط‌شدهٔ داخل محصول
+   دارد (فایل audio-data.js کنار index.html که فقط با اولین لمس «بخوان» لود
+   می‌شود) تا به صدای فارسی گوشی وابسته نباشد؛ پایه‌های دوم و سوم با صدای
+   دستگاه خوانده می‌شوند. */
+function readBtnHtml(q,displayOpts,g,audioInfo){
   if(g>3)return "";
   var words=["یک","دو","سه","چهار"];
   var say=String(q[2]||"").trim();
@@ -2980,7 +2983,13 @@ function readBtnHtml(q,displayOpts,g){
   if(q[0]==="m"&&displayOpts)say+=" گزینه‌ها را گوش کن. "+displayOpts.map(function(o,i){
     return "گزینهٔ "+(words[i]||faNum(i+1))+"، "+String(o).trim()}).join(". ")+".";
   else if(q[0]==="t")say+=" صحیح است یا غلط؟";
-  return '<button type="button" class="read-btn" data-grade="'+g+'" data-say="'+esc(say)+'" aria-label="خواندن سؤال با صدا" aria-pressed="false">'+
+  /* برای کلاس اول، مشخصات فایل صوتی سؤال و ترتیب نمایشی گزینه‌ها (اندیس اصلی
+     هر گزینه) روی دکمه می‌نشیند تا خواندن دقیقاً با ترتیب دیده‌شده یکی باشد. */
+  var audioAttr="";
+  if(g===1&&audioInfo&&audioInfo.s&&typeof audioInfo.qi==="number")
+    audioAttr=' data-audio="'+audioInfo.s+":"+audioInfo.qi+":"+q[0]+":"+
+      ((audioInfo.order||[]).join(","))+'"';
+  return '<button type="button" class="read-btn" data-grade="'+g+'" data-say="'+esc(say)+'"'+audioAttr+' aria-label="خواندن سؤال با صدا" aria-pressed="false">'+
     icon("i-sound")+'بخوان</button>';
 }
 /* عدد به واژهٔ فارسی تا صدای دستگاه رقم‌ها را تکه‌تکه یا اشتباه نخواند. */
@@ -3119,11 +3128,13 @@ function pickSpeechVoice(){
   if(vs.length)return{voice:vs[0],kind:"default"};
   return{voice:null,kind:"none"};
 }
-function setReadBtn(btn,speaking){
+function setReadBtn(btn,speaking,loading){
   if(!btn)return;
   btn.classList.toggle("speaking",!!speaking);
-  btn.innerHTML=speaking?icon("i-x")+"در حال خواندن؛ توقف":icon("i-sound")+"بخوان";
-  btn.setAttribute("aria-label",speaking?"در حال خواندن سؤال؛ برای توقف بزن":"خواندن سؤال با صدا");
+  btn.innerHTML=loading?icon("i-sound")+"در حال آماده‌سازی صدا…؛ توقف"
+    :speaking?icon("i-x")+"در حال خواندن؛ توقف":icon("i-sound")+"بخوان";
+  btn.setAttribute("aria-label",loading?"در حال آماده‌سازی صدا؛ برای توقف بزن"
+    :speaking?"در حال خواندن سؤال؛ برای توقف بزن":"خواندن سؤال با صدا");
   btn.setAttribute("aria-pressed",speaking?"true":"false");
 }
 function finishSpeechSession(session){
@@ -3133,9 +3144,22 @@ function finishSpeechSession(session){
   if(session.chunkTimer)clearTimeout(session.chunkTimer);
   if(session.voiceTimer)clearTimeout(session.voiceTimer);
   if(session.voicePoll)clearInterval(session.voicePoll);
+  if(session.recTimer)clearTimeout(session.recTimer);
+  if(session.audio){
+    /* توقف فوری پخش فایل صوتی و قطع دانلود ادامهٔ آن */
+    var au=session.audio;session.audio=null;
+    au.onended=null;au.onerror=null;au.onplaying=null;
+    try{au.pause()}catch(e){}
+    try{au.removeAttribute("src");au.load()}catch(e){}
+  }
+  session.preload=null;
+  if(session.objectUrl){
+    try{URL.revokeObjectURL(session.objectUrl)}catch(e){}
+    session.objectUrl=null;
+  }
   setReadBtn(session.btn,false);
   if(speechState.session===session)speechState.session=null;
-  if(window.__currentUtterances===session.utterances)window.__currentUtterances=null;
+  if(session.utterances&&window.__currentUtterances===session.utterances)window.__currentUtterances=null;
 }
 function stopSpeech(){
   var session=speechState.session;
@@ -3246,7 +3270,186 @@ function beginSpeech(session){
     speakChunk(session,0,session.pauseMs);
   }
 }
-function speakText(text,btn,grade){
+/* ---------- خواندن کلاس اول با صدای ضبط‌شدهٔ داخل محصول ----------
+   برای هر ۶۰ سؤال کلاس اول صدای زنانهٔ فارسی آرام ضبط شده و هر ۲۰۹ کلیپ
+   (سؤال q-{درس}-{شماره}، هر گزینه o-{درس}-{شماره}-{اندیس اصلی گزینه}،
+   برچسب‌های label-1 تا label-4 و truefalse برای صحیح/غلط) به‌صورت base64
+   در فایل audio-data.js کنار index.html است: window.SOALINO_AUDIO.
+   آن فایل حدود ۲٫۴ مگابایت است، پس در بارگذاری اولیهٔ صفحه لود نمی‌شود؛
+   با اولین لمس «بخوان» کلاس اول به‌صورت lazy با تگ script و مسیر نسبی
+   audio-data.js لود می‌شود و دکمه تا آماده‌شدن «در حال آماده‌سازی صدا…»
+   نشان می‌دهد و توقف در همین حالت هم ممکن است. هر کلیپ از base64 به Blob
+   از نوع audio/mpeg تبدیل و با URL.createObjectURL پخش می‌شود و بعد از
+   هر کلیپ object URL آن revoke می‌شود؛ گزینه‌ها به ترتیب نمایشی روی صفحه
+   خوانده می‌شوند. اگر audio-data.js لود نشود یا کلیپی نباشد، خودکار به
+   صدای دستگاه برمی‌گردیم و پیام ارور فقط وقتی هر دو راه شکست خوردند
+   نشان داده می‌شود. */
+function recordedPlaylist(spec){
+  var p=String(spec||"").split(":"),s=p[0],qi=parseInt(p[1],10),type=p[2];
+  if(s!=="math"&&s!=="fa"&&s!=="sci")return null;
+  if(!(qi>=0&&qi<=19))return null;
+  var list=["q-"+s+"-"+qi+".mp3"];
+  if(type==="m"){
+    var order=String(p[3]||"").split(",").map(function(x){return parseInt(x,10)});
+    if(order.length!==4||order.some(function(x){return !(x>=0&&x<=3)}))return null;
+    order.forEach(function(orig,pos){
+      list.push("label-"+(pos+1)+".mp3");
+      list.push("o-"+s+"-"+qi+"-"+orig+".mp3");
+    });
+  }else if(type==="t"){
+    list.push("truefalse.mp3");
+  }else if(type!=="s")return null;
+  return list;
+}
+/* لود تنبل audio-data.js: فقط با اولین لمس «بخوان» کلاس اول، نه در
+   بارگذاری اولیهٔ صفحه. اگر لود شکست خورد، لمس بعدی دوباره تلاش می‌کند. */
+var audioDataLoading=false,audioDataWaiters=[];
+function ensureAudioData(cb){
+  if(window.SOALINO_AUDIO){cb(true);return}
+  audioDataWaiters.push(cb);
+  if(audioDataLoading)return;
+  audioDataLoading=true;
+  var done=false;
+  var finish=function(){
+    if(done)return;done=true;
+    audioDataLoading=false;
+    var ok=!!window.SOALINO_AUDIO;
+    var waiters=audioDataWaiters;audioDataWaiters=[];
+    waiters.forEach(function(f){f(ok)});
+  };
+  try{
+    var sc=document.createElement("script");
+    sc.src="audio-data.js";
+    sc.async=true;
+    sc.onload=finish;
+    sc.onerror=finish;
+    (document.head||document.documentElement).appendChild(sc);
+  }catch(e){finish();return}
+  /* اگر شبکه گیر کرد، بعد از ۳۰ ثانیه به صدای دستگاه برمی‌گردیم؛ اگر فایل
+     دیرتر رسید، لمس بعدی مستقیم از همان استفاده می‌کند. */
+  setTimeout(finish,30000);
+}
+function clipObjectUrl(name){
+  var b64=window.SOALINO_AUDIO&&window.SOALINO_AUDIO[name];
+  if(!b64||typeof Blob==="undefined"||!window.URL||!URL.createObjectURL)return null;
+  try{
+    var bin=atob(b64),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+  }catch(e){return null}
+}
+function revokeSessionUrl(session){
+  if(session.objectUrl){
+    try{URL.revokeObjectURL(session.objectUrl)}catch(e){}
+    session.objectUrl=null;
+  }
+}
+/* کلیپ سکوت خیلی کوتاه برای بازکردن اجازهٔ پخش آیفون داخل همان لمس کاربر،
+   تا پخش واقعی که بعد از لود audio-data.js شروع می‌شود رد نشود. */
+var SILENT_CLIP="data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";
+function startRecorded(text,btn,g,spec){
+  var playlist=recordedPlaylist(spec);
+  if(!playlist||typeof Audio==="undefined")return false;
+  var current=speechState.session;
+  if(current){current.stopped=true;finishSpeechSession(current)}
+  try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
+  var audio=new Audio();
+  audio.preload="auto";
+  var session={kind:"rec",btn:btn,audio:audio,playlist:playlist,pos:0,
+    started:false,playedAny:false,stopped:false,failed:false,clipFailedFor:-1,
+    fallbackText:text,grade:g,preload:null,objectUrl:null,priming:false,
+    watchdog:null,timer:null,chunkTimer:null,voiceTimer:null,voicePoll:null,recTimer:null};
+  speechState.session=session;
+  audio.onplaying=function(){
+    if(speechState.session!==session||session.stopped||session.priming)return;
+    session.started=true;session.playedAny=true;session.clipPlaying=true;
+    if(session.recTimer){clearTimeout(session.recTimer);session.recTimer=null}
+  };
+  audio.onended=function(){
+    if(speechState.session!==session||session.stopped||session.priming)return;
+    session.pos++;
+    playRecordedClip(session);
+  };
+  audio.onerror=function(){
+    if(session.priming)return;
+    recordedClipFailed(session);
+  };
+  if(window.SOALINO_AUDIO){
+    /* صداها از قبل آماده‌اند؛ پخش داخل همان لمس کاربر شروع می‌شود */
+    setReadBtn(btn,true);
+    playRecordedClip(session);
+  }else{
+    setReadBtn(btn,true,true);
+    /* داخل همان لمس، پخش را با کلیپ سکوت باز می‌کنیم تا آیفون پخش بعد از
+       لود فایل صدا را رد نکند؛ کروم اندروید هم همین را می‌پذیرد. */
+    session.priming=true;
+    try{
+      audio.src=SILENT_CLIP;
+      var pp=audio.play();
+      if(pp&&typeof pp.catch==="function")pp.catch(function(){});
+    }catch(e){}
+    ensureAudioData(function(ok){
+      if(speechState.session!==session||session.stopped)return;
+      session.priming=false;
+      try{audio.pause()}catch(e){}
+      if(!ok){recordedFallback(session);return}
+      setReadBtn(btn,true);
+      playRecordedClip(session);
+    });
+  }
+  return true;
+}
+function playRecordedClip(session){
+  if(speechState.session!==session||session.stopped)return;
+  if(session.pos>=session.playlist.length){finishSpeechSession(session);return}
+  var audio=session.audio;
+  if(!audio)return;
+  var url=clipObjectUrl(session.playlist[session.pos]);
+  if(!url){recordedClipFailed(session);return}
+  /* object URL کلیپ قبلی بعد از پایانش آزاد می‌شود */
+  revokeSessionUrl(session);
+  session.objectUrl=url;
+  audio.src=url;
+  /* اگر کلیپی نه پخش شد نه خطا داد، به صدای دستگاه برگرد */
+  session.clipPlaying=false;
+  if(session.recTimer)clearTimeout(session.recTimer);
+  session.recTimer=setTimeout(function(){
+    if(speechState.session===session&&!session.stopped&&!session.clipPlaying)
+      recordedFallback(session);
+  },7000);
+  var p;
+  try{p=audio.play()}catch(e){recordedClipFailed(session);return}
+  if(p&&typeof p.catch==="function")p.catch(function(){
+    if(speechState.session!==session||session.stopped)return;
+    recordedClipFailed(session);
+  });
+}
+function recordedClipFailed(session){
+  if(speechState.session!==session||session.stopped)return;
+  if(session.clipFailedFor===session.pos)return;
+  session.clipFailedFor=session.pos;
+  /* هر کلیپی که نبود یا پخش نشد — سؤال، برچسب یا گزینه — خواندن کامل با
+     صدای دستگاه از اول انجام می‌شود تا هیچ گزینه‌ای بی‌صدا رد نشود */
+  recordedFallback(session);
+}
+function recordedFallback(session){
+  if(session.failed)return;
+  session.failed=true;
+  var text=session.fallbackText,btn=session.btn,g=session.grade;
+  if(session.recTimer)clearTimeout(session.recTimer);
+  if(session.audio){
+    var au=session.audio;session.audio=null;
+    au.onended=null;au.onerror=null;au.onplaying=null;
+    try{au.pause()}catch(e){}
+    try{au.removeAttribute("src");au.load()}catch(e){}
+  }
+  session.preload=null;
+  revokeSessionUrl(session);
+  if(speechState.session===session)speechState.session=null;
+  /* صدای ضبط‌شده در دسترس نبود؛ حالا با صدای دستگاه تلاش می‌کنیم */
+  startTts(text,btn,g);
+}
+function speakText(text,btn,grade,audioSpec){
   var current=speechState.session;
   if(current&&current.btn===btn){
     stopSpeech();
@@ -3257,16 +3460,23 @@ function speakText(text,btn,grade){
     toast("صدا خاموش است؛ دکمهٔ صدا بالای صفحه را روشن کن، بعد «بخوان» را بزن.",6000);
     return;
   }
+  var g=parseInt(grade,10)||1;
+  /* کلاس اول اول با صدای ضبط‌شده خوانده می‌شود؛ بقیه با صدای دستگاه */
+  if(g===1&&audioSpec&&startRecorded(text,btn,g,audioSpec))return;
+  startTts(text,btn,g);
+}
+function startTts(text,btn,g){
   if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined"){
+    setReadBtn(btn,false);
     toast("خواندن با صدا روی این دستگاه ممکن نیست؛ از بزرگ‌ترها بخواه سؤال را برایت بخوانند.",7000);
     return;
   }
   var synth=window.speechSynthesis;
   var chunks=chunkSpeechText(cleanSpeechText(text));
-  if(!chunks.length)return;
+  if(!chunks.length){setReadBtn(btn,false);return}
   /* کلاس اول: نرم و دخترانه و واضح با سرعت آرام؛ پایه‌های بالاتر کمی تندتر.
      زیر و بمی ملایم و کمی بالاتر است، نه جیغ و مصنوعی. */
-  var g=parseInt(grade,10)||1;
+  var current=speechState.session;
   var busy=!!current||synth.speaking||synth.pending;
   if(current){current.stopped=true;finishSpeechSession(current)}
   var session={btn:btn,chunks:chunks,utterances:[],index:0,started:false,
@@ -4216,7 +4426,7 @@ function openDetail(g,s,flashQ,keepFilters){
     var order=null,displayOpts=null;
     if(q[0]==="m"){order=shuffle([0,1,2,3]);state.practiceOrder[i]=order;
       displayOpts=order.map(function(j){return q[3][j]})}
-    var body='<div class="q-toprow"><p class="q-text">'+esc(q[2])+'</p>'+readBtnHtml(q,displayOpts,g)+'</div>'+figHtml(fig);
+    var body='<div class="q-toprow"><p class="q-text">'+esc(q[2])+'</p>'+readBtnHtml(q,displayOpts,g,{s:s,qi:i,order:order})+'</div>'+figHtml(fig);
     if(q[0]==="m"){
       var shortOpts=displayOpts.every(function(o){return o.length<=14});
       body+='<div class="opts'+(shortOpts?" opts-short":"")+'">'+order.map(function(j,pos){
@@ -4534,7 +4744,7 @@ function startExam(){
     var head='<div class="q-head"><span class="q-num">سؤال '+faNum(i+1)+' از '+faNum(exam.items.length)+'</span>'+
       '<span class="pill green">'+SUBS[x.s].name+'</span>'+typePill(q)+
       (q[1]?hotBadge():"")+(x.fig?shapePill():"")+metaPills(x)+'</div>'+
-      '<div class="q-toprow"><p class="q-text">'+esc(q[2])+'</p>'+readBtnHtml(q,x.opts||null,g)+'</div>'+figHtml(x.fig);
+      '<div class="q-toprow"><p class="q-text">'+esc(q[2])+'</p>'+readBtnHtml(q,x.opts||null,g,{s:x.s,qi:x.qi,order:x.order||null})+'</div>'+figHtml(x.fig);
     var body;
     if(q[0]==="m"){
       var shortOpts=x.opts.every(function(o){return o.length<=14});
@@ -4902,7 +5112,7 @@ document.addEventListener("click",function(e){
     clearSearchFilters();return;
   }
   var sayBtn=e.target.closest("[data-say]");
-  if(sayBtn){speakText(sayBtn.getAttribute("data-say"),sayBtn,sayBtn.getAttribute("data-grade"));return}
+  if(sayBtn){speakText(sayBtn.getAttribute("data-say"),sayBtn,sayBtn.getAttribute("data-grade"),sayBtn.getAttribute("data-audio"));return}
   var termBtn=e.target.closest("[data-term]");
   if(termBtn){setTerm(+termBtn.getAttribute("data-term"));return}
   var termDetail=e.target.closest("[data-term-detail]");
