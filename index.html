@@ -549,6 +549,82 @@ body{background-image:radial-gradient(rgba(36,112,201,.055) 1.6px,transparent 1.
   .detail-head .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== step-by-step wizard: grade -> subject -> term -> one question ===== */
+body.in-flow footer{display:none}
+#view-home,#view-detail{padding:14px 0 28px}
+.step-wrap{max-width:780px;margin-inline:auto}
+.step-top{display:flex;align-items:center;gap:10px;min-height:48px;margin-bottom:6px}
+.step-back{min-height:48px;border:1px solid var(--line);background:#fff;color:var(--blue);font-weight:800;border-radius:999px;padding:8px 18px;display:inline-flex;gap:6px;align-items:center;font-size:1rem}
+.step-path{color:var(--muted);font-weight:700;font-size:.95rem}
+.step-title{font-size:clamp(1.5rem,5vw,2.1rem);margin:8px 0 4px;line-height:1.5}
+.step-sub{color:var(--muted);margin:0 0 18px}
+.step-mascot{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.step-mascot .mascot-slot{width:76px;height:76px;flex:none}
+.step-mascot p{margin:0;color:var(--muted)}
+.grade-group{margin-bottom:18px}
+.grade-group h3{margin:0 0 10px;color:var(--muted);font-size:1rem}
+.grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grade-card{min-height:104px;border:2px solid var(--line);background:#fff;border-radius:24px;color:var(--ink);font-weight:800;font-size:1.22rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:var(--shadow);padding:12px 6px}
+.grade-card b{font-size:1.9rem;line-height:1.2;color:var(--blue)}
+.grade-card:active,.subject-card:active,.term-pick:active{transform:scale(.97)}
+.subject-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.subject-card{min-height:118px;border:2px solid var(--line);background:#fff;border-radius:26px;color:var(--ink);text-align:right;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);width:100%}
+.subject-card .s-ic{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;flex:none}
+.subject-card .s-ic svg{width:32px;height:32px}
+.subject-card h3{margin:0;font-size:1.3rem}
+.subject-card p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.term-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.term-pick{min-height:92px;border:2px solid var(--line);background:#fff;border-radius:24px;color:var(--ink);font-weight:800;font-size:1.15rem;padding:12px 6px}
+.term-pick small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.term-pick.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.term-pick.active small{color:#dbeafe}
+.start-btn{width:100%;min-height:68px;font-size:1.3rem;border-radius:999px}
+.more-btn{width:100%;min-height:54px;margin-top:12px;font-size:1.05rem}
+.more-panel{display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px}
+.more-panel.on{display:block}
+.more-panel .topics{grid-template-columns:1fr}
+.q-progress-text{font-weight:800;color:var(--blue);font-size:1.05rem}
+.q-progress{height:12px;background:#e3edf7;border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.q-progress i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s}
+.q-nav{display:flex;gap:12px;margin-top:16px;position:sticky;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:8px;box-shadow:var(--shadow)}
+.q-nav .btn{flex:1;min-height:60px;font-size:1.18rem;border-radius:999px;white-space:nowrap}
+.q-nav .btn:disabled{opacity:.45}
+.end-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px 20px;text-align:center;box-shadow:var(--shadow)}
+.end-card .mascot-slot{width:120px;height:120px;margin:0 auto 8px}
+.end-card h2{margin:0 0 6px;font-size:1.6rem}
+.end-card p{color:var(--muted);margin:0 0 18px}
+.end-actions{display:grid;gap:12px}
+.end-actions .btn{min-height:62px;font-size:1.15rem;border-radius:999px}
+.step-wrap .q-card{padding:20px}
+.age-g1 .subject-card{min-height:132px}
+.age-g1 .subject-card h3{font-size:1.45rem}
+.age-g1 .term-pick{min-height:108px;font-size:1.3rem}
+.age-g1 .start-btn{min-height:78px;font-size:1.45rem}
+.age-g1 .q-nav .btn{min-height:74px;font-size:1.3rem}
+@media (max-width:640px){
+  .grade-grid{gap:10px}
+  .grade-card{min-height:92px;font-size:1.05rem;border-radius:20px}
+  .grade-card b{font-size:1.6rem}
+  .subject-grid{grid-template-columns:1fr}
+  .subject-card{min-height:96px}
+  .term-grid{gap:8px}
+  .term-pick{min-height:84px;font-size:1.02rem;border-radius:20px}
+  .step-wrap .q-card{padding:16px 14px}
+  .step-wrap .fig{max-width:280px;margin-top:6px;padding:6px}
+  .step-wrap .fig figcaption{display:none}
+  .step-wrap .q-head .pill.violet,.step-wrap .q-head .pill.shape{display:none}
+  .step-wrap .q-head{margin-bottom:2px}
+  .age-g1 .q-text{font-size:1.32rem;line-height:1.8}
+  .age-g1 .opt-btn{min-height:60px}
+  .age-g1 .read-btn{min-height:52px}
+  .step-wrap .reveal,.step-wrap .retry{min-height:44px;margin-top:8px}
+  .age-g1 .q-nav .btn{min-height:58px}
+  .step-wrap .feedback{margin-top:10px;padding:10px 12px}
+  .step-wrap .fb-inner .mascot-slot{width:46px;height:46px}
+  #view-home,#view-detail{padding-top:8px}
+  .step-mascot .mascot-slot{width:60px;height:60px}
+}
 @media print{header,#loader,.exam-actions,.reveal,.back{display:none!important}.view{display:none!important}.view.on{display:block!important}body{background:#fff}}
 </style>
 </head>
@@ -602,93 +678,13 @@ body{background-image:radial-gradient(rgba(36,112,201,.055) 1.6px,transparent 1.
 
 <main class="wrap">
 
-  <!-- HOME -->
+  <!-- HOME: step wizard (grade -> subject -> term) -->
   <section class="view on" id="view-home">
-    <div class="hero">
-      <div>
-        <h1>قسمت‌های <span class="hl">مهم و سؤال‌خیز</span> کتاب درسی را پیدا کن، بعد با نمونه‌سؤال <span class="hl2">تمرین</span> کن</h1>
-        <p>از پایهٔ اول تا دوازدهم، قسمت‌های مهم و سؤال‌خیز درس‌های اصلی با فصل و صفحه مشخص شده‌اند. برای هر درس ۲۰ سؤال تستی، صحیح و غلط و تشریحی با پاسخ و شکل آموزشی داری؛ می‌توانی نیم‌سال اول، نیم‌سال دوم یا همهٔ سال را جدا تمرین کنی و همان لحظهٔ کلیک بفهمی درست زده‌ای یا غلط. برای کلاس اول تا سوم، دکمهٔ «بخوان» سؤال را با صدا می‌خواند.</p>
-        <div class="hero-actions">
-          <button type="button" class="btn primary" data-nav="exam"><svg class="ic"><use href="#i-exam"/></svg>شروع آزمون آنلاین</button>
-          <button type="button" class="btn ghost" data-nav="packs"><svg class="ic"><use href="#i-pack"/></svg>دیدن پک‌ها</button>
-        </div>
-        <div class="stats" id="stats"></div>
-      </div>
-      <div class="hero-art" aria-label="روش کار">
-        <p class="speech">سلام! به «سوالینو» خوش آمدی؛ من «جغدک» هستم، با هم تمرین می‌کنیم و ستاره می‌گیریم.</p>
-        <div class="hero-stage" aria-hidden="true">
-          <span class="friend-slot keep" data-friend="rabbit"></span>
-          <span class="mascot-slot main-mascot" data-mascot="wave:young"></span>
-          <span class="friend-slot" data-friend="fox"></span>
-        </div>
-        <h3>چطور با سوالینو درس بخوانیم؟</h3>
-        <p>سه قدم ساده برای مرور هدفمند قبل از امتحان:</p>
-        <div class="mini-row"><span class="dot" style="background:var(--peach);color:var(--coral)"><svg class="ic"><use href="#i-flame"/></svg></span><span><b>۱. قسمت سؤال‌خیز را پیدا کن</b><small>نشان «سؤال‌خیز» یعنی این قسمت در امتحان‌ها زیاد می‌آید؛ نیم‌سال اول و دوم هم جدا هستند.</small></span></div>
-        <div class="mini-row"><span class="dot" style="background:var(--sky);color:var(--blue)"><svg class="ic"><use href="#i-book"/></svg></span><span><b>۲. نمونه‌سؤال‌ها را حل کن</b><small>در سؤال‌های شکل‌دار، شکل هندسی، زاویه، نمودار یا نما داخل خود سؤال دیده می‌شود.</small></span></div>
-        <div class="mini-row"><span class="dot" style="background:var(--mint);color:var(--teal)"><svg class="ic"><use href="#i-check"/></svg></span><span><b>۳. آزمون بگیر و نمره‌ات را ببین</b><small>تصحیح خودکار، همراه پاسخ درست هر سؤال.</small></span></div>
-      </div>
-    </div>
-
-    <form class="home-search" id="home-search" role="search">
-      <input id="home-q" type="search" placeholder="جست‌وجو: کسر، فصل ۳، صفحه ۵۰، آهنربا…" aria-label="جست‌وجو در سؤال‌ها">
-      <button type="submit" class="btn primary"><svg class="ic"><use href="#i-search"/></svg>جست‌وجو</button>
-    </form>
-    <h2 class="sec">دوره‌ات را انتخاب کن</h2>
-    <p class="sec-sub">چهار دوره از پایهٔ اول تا دوازدهم؛ دوره‌ات را بزن تا پایه‌ها و درس‌های اصلی همان دوره بیایند.</p>
-    <div class="periods">
-      <button type="button" class="period p1" data-period="1">
-        <span class="p-ic"><span class="mascot-slot" data-mascot="wave:young"></span></span>
-        <h3>دوره اول دبستان</h3>
-        <p>پایه‌های ۱ تا ۳ — ریاضی، فارسی و علوم؛ سؤال‌های کوتاه و تصویری، دکمه‌های بزرگ و دکمهٔ «بخوان» برای تازه‌سوادها.</p>
-        <span class="grades"><span>پایه اول</span><span>پایه دوم</span><span>پایه سوم</span></span>
-        <span class="go">انتخاب پایه و درس ←</span>
-      </button>
-      <button type="button" class="period p2" data-period="2">
-        <span class="p-ic"><span class="mascot-slot" data-mascot="happy:mid"></span></span>
-        <h3>دوره دوم دبستان</h3>
-        <p>پایه‌های ۴ تا ۶ — ریاضی، فارسی، علوم و مطالعات اجتماعی؛ با سؤال‌های مفهومی‌تر و مسئله‌های چندمرحله‌ای.</p>
-        <span class="grades"><span>پایه چهارم</span><span>پایه پنجم</span><span>پایه ششم</span></span>
-        <span class="go">انتخاب پایه و درس ←</span>
-      </button>
-      <button type="button" class="period p3" data-period="3">
-        <span class="p-ic"><span class="mascot-slot" data-mascot="calm:teen"></span></span>
-        <h3>متوسطه اول</h3>
-        <p>پایه‌های ۷ تا ۹ — ریاضی، علوم تجربی و فارسی؛ با شکل‌های هندسی، زاویه، مختصات، نمودار و نماهای حجم.</p>
-        <span class="grades"><span>پایه هفتم</span><span>پایه هشتم</span><span>پایه نهم</span></span>
-        <span class="go">انتخاب پایه و درس ←</span>
-      </button>
-      <button type="button" class="period p4" data-period="4">
-        <span class="p-ic"><span class="mascot-slot" data-mascot="calm:senior"></span></span>
-        <h3>متوسطه دوم</h3>
-        <p>پایه‌های ۱۰ تا ۱۲ — ریاضی، فارسی، فیزیک، شیمی و زیست‌شناسی؛ با نمودار و شکل آموزشی در سؤال‌های لازم.</p>
-        <span class="grades"><span>پایه دهم</span><span>پایه یازدهم</span><span>پایه دوازدهم</span></span>
-        <span class="go">انتخاب پایه و درس ←</span>
-      </button>
-    </div>
-
-    <h2 class="sec" id="pick-title">پایه و درس را انتخاب کن</h2>
-    <p class="sec-sub" id="pick-sub">مسیر انتخاب: دوره ← پایه ← درس ← ترم ← فصل. در هر مرحله می‌توانی انتخابت را عوض کنی.</p>
-    <div class="path-bar" id="path-bar" aria-label="مسیر انتخاب"></div>
-    <div class="chips" id="grade-chips" role="group" aria-label="انتخاب پایه"></div>
-    <div id="age-banner"></div>
-    <div class="term-wrap">
-      <div class="term-label"><svg class="ic"><use href="#i-cal"/></svg>کدام نیم‌سال را تمرین می‌کنی؟</div>
-      <div class="term-bar" id="home-term" role="group" aria-label="انتخاب نیم‌سال">
-        <button type="button" class="term-btn active" data-term="0">همهٔ سال<small>همهٔ سؤال‌های کتاب</small></button>
-        <button type="button" class="term-btn" data-term="1">نیم‌سال اول<small>ترم اول</small></button>
-        <button type="button" class="term-btn" data-term="2">نیم‌سال دوم<small>ترم دوم</small></button>
-      </div>
-    </div>
-    <div class="subjects" id="subject-grid" style="margin-top:16px"></div>
-
-    <h2 class="sec">سؤال‌خیزترین قسمت‌ها</h2>
-    <p class="sec-sub">این قسمت‌ها در امتحان‌ها بیشتر از بقیه سؤال می‌آیند؛ مرور را از همین‌ها شروع کن.</p>
-    <div class="hot-grid" id="hot-grid"></div>
+    <div id="step-body"></div>
   </section>
 
-  <!-- DETAIL -->
+  <!-- DETAIL: one question at a time -->
   <section class="view" id="view-detail">
-    <button type="button" class="back" data-nav="home"><svg class="ic"><use href="#i-back"/></svg>بازگشت به انتخاب درس</button>
     <div id="detail-body"></div>
   </section>
 
@@ -1482,10 +1478,10 @@ var REF={
 ["تم‌های ۱۳ تا ۱۷: نماد جمع و تفریق و جمع و تفریق ترکیبی",86,119,1,[13,14,15,16,17]],
 ["تم‌های ۱ تا ۲۵: الگو و شکل‌های هندسی در سراسر کتاب",2,175,1,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]],
 ["تم‌های ۱۹ تا ۲۴: اندازه‌گیری، ساعت و پول",128,168,1,[19,20,21,22,23,24]]],
-"1:fa":[["درس‌های بخش نشانه‌ها: صداها و نشانه‌های الفبا",38,118,1,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]],
-["درس‌های بخش نشانه‌ها: کلمه‌سازی و خواندن",38,128,1,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]],
-["درس‌های بخش نشانه‌ها: جمله‌سازی در سراسر بخش",38,128,1,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]],
-["کتاب نگارش فارسی اول (در سراسر کتاب نگارش)",8,110,1,[1,2,3,4,5,6,7]]],
+"1:fa":[["درس‌های بخش نشانه‌ها: صدای اول کلمه‌ها",38,118,1,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]],
+["درس‌های بخش نشانه‌ها: صدای آخر کلمه‌ها",38,118,1,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]],
+["درس‌های بخش نشانه‌ها: شناخت حرف‌ها در کلمه",38,128,1,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]],
+["درس‌های بخش نشانه‌ها: خواندن کلمه‌های آشنا",38,128,1,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]]],
 "1:sci":[["درس ۲: سلام، به من نگاه کن (حواس پنج‌گانه)",14,17,0,[2]],
 ["درس ۵: دنیای گیاهان",34,41,1,[5]],
 ["درس ۴: دنیای جانوران",26,33,1,[4]],
@@ -1819,21 +1815,23 @@ D.forEach(function(d){
    (درس ۱: آ ا ب، درس ۲: اَ د، درس ۳: م س، درس ۴: او ت، درس ۵: ر ن،
    درس ۶: ای ز، درس ۷: اِ ه ش، درس ۸: ی اُ) و سؤال نیم‌سال دوم وارد آن نشده است؛
    نشانه‌های دیرتر مثل ک، پ، گ، ف، خ، ق، ل و چ فقط در نیم‌سال دوم آمده‌اند.
+   فارسی کلاس اول جمله‌سازی و نوشتن جمله ندارد؛ فقط شناخت حرف، صدای
+   اول و آخر و کلمه‌های خیلی ساده است، چون بچه‌ها تازه حرف یاد می‌گیرند.
    قالب هر سؤال: [..., شمارهٔ قسمت, مشخصات شکل, نیم‌سال ۱ یا ۲] */
 var G1_TOPICS={
  math:[["شمارش و عددها",3,1,"شمارش تا ۲۰ در نیم‌سال اول و عددهای دو رقمی و ده‌تایی و یکی در نیم‌سال دوم."],
        ["جمع و تفریق",3,1,"جمع و تفریق ساده با شکل در نیم‌سال اول و جمع و تفریق تا ۲۰ در نیم‌سال دوم."],
        ["شکل و الگو",2,0,"مثلث و مربع و ادامه دادن الگوهای ساده."],
        ["ساعت",2,0,"خواندن ساعت کامل با عقربهٔ کوچک و بزرگ."]],
- fa:[["صداها و نشانه‌ها",3,1,"صدای اول و آخر کلمه و نشانه‌های آموخته‌شده؛ در نیم‌سال اول فقط نشانه‌های آغاز کتاب."],
-     ["کلمه‌ها",3,1,"مخالف کلمه‌ها و جمع بستن با «ها»."],
-     ["جمله‌سازی",2,0,"ساختن جملهٔ کوتاه و درست با کلمهٔ داده‌شده."],
-     ["نشانه‌های جمله",2,0,"نقطه و نشانهٔ پرسش در پایان جمله."]],
+ fa:[["صدای اول کلمه",3,1,"صدای اول کلمه‌های ساده مثل «مامان» و «فیل»."],
+     ["صدای آخر کلمه",3,1,"صدای آخر کلمه‌های ساده مثل «آب» و «سیب»."],
+     ["حرف‌ها در کلمه",3,1,"شناخت حرف و پیدا کردن آن در کلمه‌های ساده."],
+     ["کلمه‌های آشنا",2,0,"خواندن کلمه‌های آشنا مثل «بابا»، «سیب» و «دست» و صدای اول آن‌ها."]],
  sci:[["حواس ما",3,1,"چشم، گوش، بینی، زبان و دست و کار هر کدام."],
       ["گیاهان",2,1,"آب و نور و خاک برای گیاه و کار برگ و ریشه."],
       ["جانوران",2,0,"جانورانی که تخم می‌گذارند و جانورانی که پرواز می‌کنند."],
       ["زمین و سلامت",2,0,"خورشید و ماه، آب و هوا و یخ، و شستن دست و مسواک و خواب."]]};
-var G1_Q={"math":[["m",1,"بعد از ۱۴ چه عددی می‌آید؟",["۱۳","۱۵","۱۶","۱۲"],1,"بعد از ۱۴، عدد ۱۵ می‌آید.",0,"numline:14",1],["m",1,"۳ + ۲ چند می‌شود؟",["۴","۵","۶","۳"],1,"۳ و ۲ می‌شود ۵.",1,"addpic:3,2",1],["m",1,"۵ − ۲ چند می‌شود؟",["۲","۳","۴","۵"],1,"از ۵، دو تا کم می‌شود؛ ۳ می‌ماند.",1,"subpic:5,2",1],["m",1,"عدد ۴۷ چند ده‌تایی دارد؟",["۴","۷","۴۷","۰"],0,"۴۷ یعنی ۴ ده‌تایی و ۷ یکی.",0,"tens:4,7",2],["m",0,"مثلث چند ضلع دارد؟",["۲","۳","۴","۵"],1,"مثلث ۳ ضلع دارد.",2,"shapes",1],["m",0,"الگو را ادامه بده: ۲، ۴، ۶، …",["۷","۸","۹","۱۰"],1,"هر بار ۲ تا زیاد می‌شود.",2,"pattern",1],["s",0,"سارا ۵ مداد داشت. ۲ مداد داد. چند مداد ماند؟","۳ مداد","۵ منهای ۲ می‌شود ۳.","3|سه",1,"subpic:5,2",1],["s",0,"ساعت چند است؟","ساعت ۳","عقربهٔ کوچک روی ۳ است.","3|سه",3,"clock:3",2],["t",1,"۴۷ یعنی ۴ ده‌تایی و ۷ یکی.",1,"درست است؛ ۴ ده‌تایی و ۷ یکی می‌شود ۴۷.",0,"tens:4,7",2],["t",0,"بعد از ۱۹، عدد ۲۰ می‌آید.",1,"بعد از ۱۹، عدد ۲۰ می‌آید.",0,"numline:19",1],["m",1,"قبل از ۲۰ چه عددی است؟",["۱۸","۱۹","۲۱","۱۰"],1,"قبل از ۲۰، عدد ۱۹ است.",0,"",1],["m",1,"۹ + ۶ چند می‌شود؟",["۱۴","۱۵","۱۶","۱۷"],1,"۹ و ۶ می‌شود ۱۵.",1,"addpic:9,6",2],["m",1,"۱۸ − ۹ چند می‌شود؟",["۷","۸","۹","۱۰"],2,"۱۸ منهای ۹ می‌شود ۹.",1,"",2],["m",1,"عدد ۶۳ چند یکی دارد؟",["۶","۳","۶۳","۰"],1,"۶۳ یعنی ۶ ده‌تایی و ۳ یکی.",0,"tens:6,3",2],["m",0,"مربع چند ضلع دارد؟",["۳","۴","۵","۶"],1,"مربع ۴ ضلع دارد.",2,"shapes",1],["m",0,"الگو را ادامه بده: ۳، ۶، ۹، …",["۱۰","۱۱","۱۲","۱۵"],2,"هر بار ۳ تا زیاد می‌شود.",2,"pattern:3,6,9",2],["s",0,"علی ۱۲ مداد داشت. ۵ مداد داد. چند مداد ماند؟","۷ مداد","۱۲ منهای ۵ می‌شود ۷.","7|هفت",1,"",2],["s",0,"ساعت چند است؟","ساعت ۶","عقربهٔ کوچک روی ۶ است.","6|شش",3,"clock:6",2],["t",1,"۵۸ یعنی ۵ ده‌تایی و ۸ یکی.",1,"درست است؛ ۵ ده‌تایی و ۸ یکی می‌شود ۵۸.",0,"tens:5,8",2],["t",0,"مثلث ۴ ضلع دارد.",0,"مثلث ۳ ضلع دارد.",2,"shapes",1]],"fa":[["m",1,"کدام کلمه با «ب» شروع می‌شود؟",["مامان","بابا","آب","نان"],1,"«بابا» با «ب» شروع می‌شود.",0,"letter:1",1],["m",1,"کدام کلمه «ا» دارد؟",["سیب","نان","دست","موز"],1,"در «نان»، نشانهٔ «ا» هست.",0,"letter:2",1],["m",1,"کدام جمله درست است؟",["من به مدرسه","به مدرسه می‌روم من","من به مدرسه می‌روم.","مدرسهٔ من"],2,"جملهٔ درست معنی دارد و نقطه دارد.",2,"",2],["m",0,"آخر جملهٔ پرسشی چه می‌آید؟",[".","؟","،","!"],1,"آخر جملهٔ پرسشی «؟» می‌آید.",3,"",2],["m",0,"جمع «کتاب» چیست؟",["کتابم","کتاب‌ها","کتاب است","کتابی"],1,"جمع «کتاب» می‌شود «کتاب‌ها».",1,"",2],["m",1,"مخالف «روز» چیست؟",["شب","نان","سیب","دست"],0,"مخالف «روز»، «شب» است.",1,"",1],["s",0,"با «مدرسه» جمله بساز.","من به مدرسه می‌روم.","جمله باید کلمهٔ «مدرسه» را داشته باشد.","مدرسه",2,"",2],["s",0,"با «آب» جمله بساز.","آب سرد است.","جمله باید کلمهٔ «آب» را داشته باشد.","آب",2,"",1],["t",1,"جملهٔ پرسشی با «؟» تمام می‌شود.",1,"آخر جملهٔ پرسشی «؟» است.",3,"",2],["t",0,"مخالف «بزرگ»، «بلند» است.",0,"مخالف «بزرگ»، «کوچک» است.",1,"",2],["m",1,"آخر «کتاب» چه صدایی است؟",["ک","ت","ب","ا"],2,"«کتاب» با صدای «ب» تمام می‌شود.",0,"letter:1",2],["m",1,"کدام کلمه «م» دارد؟",["سیب","مداد","آب","نان"],1,"در «مداد»، نشانهٔ «م» هست.",0,"letter:3",1],["m",1,"کدام جمله پرسشی است؟",["من کتاب دارم.","تو کجا می‌روی؟","هوا خوب است.","بیا اینجا."],1,"این جمله سؤال می‌پرسد و «؟» دارد.",2,"",2],["m",0,"آخر «سیب» چه صدایی است؟",["س","ی","ب","ا"],2,"«سیب» با صدای «ب» تمام می‌شود.",0,"letter:1",1],["m",0,"کدام کلمه با «ش» شروع می‌شود؟",["شیر","سیب","نان","موز"],0,"«شیر» با «ش» شروع می‌شود.",0,"letter:5",1],["m",1,"کدام کلمه با «س» شروع می‌شود؟",["سیب","موز","نان","دست"],0,"«سیب» با «س» شروع می‌شود.",0,"letter:4",1],["s",0,"مخالف «کوچک» را بنویس.","بزرگ","مخالف «کوچک»، «بزرگ» است.","بزرگ",1,"",2],["s",0,"با «دوست» جمله بساز.","من دوست دارم.","جمله باید کلمهٔ «دوست» را داشته باشد.","دوست",2,"",1],["t",1,"«نان» با «ن» شروع می‌شود.",1,"«نان» با صدای «ن» شروع می‌شود.",0,"letter:6",1],["t",0,"جمع «کتاب»، «کتابان» است.",0,"جمع «کتاب»، «کتاب‌ها» است.",1,"",2]],"sci":[["m",1,"صدا را با چه می‌شنویم؟",["چشم","گوش","بینی","زبان"],1,"با گوش می‌شنویم.",0,"sense:1",1],["m",1,"گیاه چه می‌خواهد؟",["آب و نور","اسباب‌بازی","صدای بلند","تاریکی"],0,"گیاه آب و نور می‌خواهد.",1,"plant",1],["m",1,"کدام جانور تخم می‌گذارد؟",["گاو","مرغ","اسب","گربه"],1,"مرغ تخم می‌گذارد.",2,"animal:1",1],["m",0,"خورشید به زمین چه می‌دهد؟",["نور و گرما","باران","برف","باد"],0,"خورشید نور و گرما می‌دهد.",3,"sun",2],["m",0,"قبل از غذا چه کنیم؟",["دست‌ها را بشوییم","بخوابیم","بازی کنیم","کتاب بخوانیم"],0,"قبل از غذا دست‌ها را می‌شوییم.",3,"sense:5",1],["m",1,"گیاه با کدام غذا می‌سازد؟",["ریشه","برگ","گل","ساقه"],1,"برگ برای گیاه غذا می‌سازد.",1,"plant",1],["s",0,"با بینی چه می‌کنیم؟","بو می‌کشیم","با بینی بو می‌کشیم.","بو",0,"sense:2",1],["s",0,"چرا دست‌ها را می‌شوییم؟","تا بیمار نشویم","دست تمیز ما را سالم نگه می‌دارد.","بیمار|میکروب|سالم",3,"sense:5",1],["t",1,"هوا را با چشم می‌بینیم.",0,"هوا را نمی‌بینیم، ولی دور ما هست.",3,"air",2],["t",0,"صدا را با چشم می‌شنویم.",0,"صدا را با گوش می‌شنویم.",0,"sense:3",1],["m",1,"مزه را با چه می‌فهمیم؟",["چشم","زبان","گوش","بینی"],1,"با زبان مزه را می‌فهمیم.",0,"sense:4",1],["m",1,"کدام آب را کثیف می‌کند؟",["ریختن زباله","آب خوردن","دست شستن","گل آب دادن"],0,"زباله آب را کثیف می‌کند.",3,"water",2],["m",1,"کدام جانور پرواز می‌کند؟",["ماهی","پرنده","گاو","گربه"],1,"پرنده با بال پرواز می‌کند.",2,"animal:2",1],["m",0,"باد چه را تکان می‌دهد؟",["برگ درخت","سنگ بزرگ","خانه","کوه"],0,"باد برگ درخت را تکان می‌دهد.",3,"wind",2],["m",0,"مسواک چه را تمیز می‌کند؟",["مو","دندان","ناخن","چشم"],1,"مسواک دندان را تمیز می‌کند.",3,"tooth",1],["m",1,"گیاه آب را با چه می‌گیرد؟",["برگ","گل","ریشه","میوه"],2,"ریشه آب را از خاک می‌گیرد.",1,"plant",1],["s",0,"چرا می‌خوابیم؟","تا استراحت کنیم","خواب ما را برای فردا آماده می‌کند.","استراحت|انرژی|آماده",3,"",1],["s",0,"یک جانور تخم‌گذار بگو.","مرغ","مرغ تخم می‌گذارد.","مرغ|پرنده|ماهی|لاک پشت",2,"animal:1",1],["t",1,"یخ در گرما آب می‌شود.",1,"گرما یخ را آب می‌کند.",3,"ice",2],["t",0,"ماه خودش نور دارد.",0,"ماه نور خورشید را نشان می‌دهد.",3,"earthmoon:sun",2]]};
+var G1_Q={"math":[["m",1,"بعد از ۱۴ چه عددی می‌آید؟",["۱۳","۱۵","۱۶","۱۲"],1,"بعد از ۱۴، عدد ۱۵ می‌آید.",0,"numline:14",1],["m",1,"۳ + ۲ چند می‌شود؟",["۴","۵","۶","۳"],1,"۳ و ۲ می‌شود ۵.",1,"addpic:3,2",1],["m",1,"۵ − ۲ چند می‌شود؟",["۲","۳","۴","۵"],1,"از ۵، دو تا کم می‌شود؛ ۳ می‌ماند.",1,"subpic:5,2",1],["m",1,"عدد ۴۷ چند ده‌تایی دارد؟",["۴","۷","۴۷","۰"],0,"۴۷ یعنی ۴ ده‌تایی و ۷ یکی.",0,"tens:4,7",2],["m",0,"مثلث چند ضلع دارد؟",["۲","۳","۴","۵"],1,"مثلث ۳ ضلع دارد.",2,"shapes",1],["m",0,"الگو را ادامه بده: ۲، ۴، ۶، …",["۷","۸","۹","۱۰"],1,"هر بار ۲ تا زیاد می‌شود.",2,"pattern",1],["s",0,"سارا ۵ مداد داشت. ۲ مداد داد. چند مداد ماند؟","۳ مداد","۵ منهای ۲ می‌شود ۳.","3|سه",1,"subpic:5,2",1],["s",0,"ساعت چند است؟","ساعت ۳","عقربهٔ کوچک روی ۳ است.","3|سه",3,"clock:3",2],["t",1,"۴۷ یعنی ۴ ده‌تایی و ۷ یکی.",1,"درست است؛ ۴ ده‌تایی و ۷ یکی می‌شود ۴۷.",0,"tens:4,7",2],["t",0,"بعد از ۱۹، عدد ۲۰ می‌آید.",1,"بعد از ۱۹، عدد ۲۰ می‌آید.",0,"numline:19",1],["m",1,"قبل از ۲۰ چه عددی است؟",["۱۸","۱۹","۲۱","۱۰"],1,"قبل از ۲۰، عدد ۱۹ است.",0,"",1],["m",1,"۹ + ۶ چند می‌شود؟",["۱۴","۱۵","۱۶","۱۷"],1,"۹ و ۶ می‌شود ۱۵.",1,"addpic:9,6",2],["m",1,"۱۸ − ۹ چند می‌شود؟",["۷","۸","۹","۱۰"],2,"۱۸ منهای ۹ می‌شود ۹.",1,"",2],["m",1,"عدد ۶۳ چند یکی دارد؟",["۶","۳","۶۳","۰"],1,"۶۳ یعنی ۶ ده‌تایی و ۳ یکی.",0,"tens:6,3",2],["m",0,"مربع چند ضلع دارد؟",["۳","۴","۵","۶"],1,"مربع ۴ ضلع دارد.",2,"shapes",1],["m",0,"الگو را ادامه بده: ۳، ۶، ۹، …",["۱۰","۱۱","۱۲","۱۵"],2,"هر بار ۳ تا زیاد می‌شود.",2,"pattern:3,6,9",2],["s",0,"علی ۱۲ مداد داشت. ۵ مداد داد. چند مداد ماند؟","۷ مداد","۱۲ منهای ۵ می‌شود ۷.","7|هفت",1,"",2],["s",0,"ساعت چند است؟","ساعت ۶","عقربهٔ کوچک روی ۶ است.","6|شش",3,"clock:6",2],["t",1,"۵۸ یعنی ۵ ده‌تایی و ۸ یکی.",1,"درست است؛ ۵ ده‌تایی و ۸ یکی می‌شود ۵۸.",0,"tens:5,8",2],["t",0,"مثلث ۴ ضلع دارد.",0,"مثلث ۳ ضلع دارد.",2,"shapes",1]],"fa":[["m",1,"کدام کلمه با «ب» شروع می‌شود؟",["مامان","بابا","آب","نان"],1,"«بابا» با «ب» شروع می‌شود.",3,"letter:1",1],["m",1,"کدام کلمه «ا» دارد؟",["سیب","نان","دست","موز"],1,"در «نان»، نشانهٔ «ا» هست.",2,"letter:2",1],["m",1,"کدام حرف «پ» است؟",["ب","پ","ت","ن"],1,"این حرف «پ» است.",2,"",2],["m",0,"آخر «گل» چه صدایی است؟",["گ","ل","ب","م"],1,"«گل» با صدای «ل» تمام می‌شود.",1,"",2],["m",0,"کدام کلمه «ک» دارد؟",["نان","سیب","کتاب","دست"],2,"در «کتاب»، حرف «ک» هست.",2,"",2],["m",1,"صدای اول «مامان» چیست؟",["م","ب","س","ن"],0,"«مامان» با صدای «م» شروع می‌شود.",0,"",1],["m",0,"کدام کلمه با «ف» شروع می‌شود؟",["نان","فیل","سیب","دست"],1,"«فیل» با «ف» شروع می‌شود.",0,"",2],["m",0,"آخر «آب» چه صدایی است؟",["ا","ب","م","س"],1,"«آب» با صدای «ب» تمام می‌شود.",1,"",1],["t",1,"«چشم» با «چ» شروع می‌شود.",1,"«چشم» با صدای «چ» شروع می‌شود.",0,"",2],["t",0,"«قلم» با «ف» شروع می‌شود.",0,"«قلم» با صدای «ق» شروع می‌شود.",0,"",2],["m",1,"آخر «کتاب» چه صدایی است؟",["ک","ت","ب","ا"],2,"«کتاب» با صدای «ب» تمام می‌شود.",1,"",2],["m",1,"کدام کلمه «م» دارد؟",["سیب","مداد","آب","نان"],1,"در «مداد»، نشانهٔ «م» هست.",2,"letter:3",1],["m",1,"کدام کلمه «ل» دارد؟",["سیب","نان","گل","دست"],2,"در «گل»، حرف «ل» هست.",2,"",2],["m",0,"آخر «سیب» چه صدایی است؟",["س","ی","ب","ا"],2,"«سیب» با صدای «ب» تمام می‌شود.",1,"",1],["m",0,"کدام کلمه با «ش» شروع می‌شود؟",["شیر","سیب","نان","موز"],0,"«شیر» با «ش» شروع می‌شود.",3,"letter:5",1],["m",1,"کدام کلمه با «س» شروع می‌شود؟",["سیب","موز","نان","دست"],0,"«سیب» با «س» شروع می‌شود.",3,"letter:4",1],["m",0,"کدام حرف «خ» است؟",["ح","خ","ج","چ"],1,"این حرف «خ» است.",2,"",2],["m",0,"کدام کلمه با «د» شروع می‌شود؟",["نان","دست","سیب","مامان"],1,"«دست» با «د» شروع می‌شود.",3,"",1],["t",1,"«نان» با «ن» شروع می‌شود.",1,"«نان» با صدای «ن» شروع می‌شود.",0,"letter:6",1],["t",0,"«ماهی» با «ی» تمام می‌شود.",1,"آخر «ماهی» صدای «ی» است.",1,"",2]],"sci":[["m",1,"صدا را با چه می‌شنویم؟",["چشم","گوش","بینی","زبان"],1,"با گوش می‌شنویم.",0,"sense:1",1],["m",1,"گیاه چه می‌خواهد؟",["آب و نور","اسباب‌بازی","صدای بلند","تاریکی"],0,"گیاه آب و نور می‌خواهد.",1,"plant",1],["m",1,"کدام جانور تخم می‌گذارد؟",["گاو","مرغ","اسب","گربه"],1,"مرغ تخم می‌گذارد.",2,"animal:1",1],["m",0,"خورشید به زمین چه می‌دهد؟",["نور و گرما","باران","برف","باد"],0,"خورشید نور و گرما می‌دهد.",3,"sun",2],["m",0,"قبل از غذا چه کنیم؟",["دست‌ها را بشوییم","بخوابیم","بازی کنیم","کتاب بخوانیم"],0,"قبل از غذا دست‌ها را می‌شوییم.",3,"sense:5",1],["m",1,"گیاه با کدام غذا می‌سازد؟",["ریشه","برگ","گل","ساقه"],1,"برگ برای گیاه غذا می‌سازد.",1,"plant",1],["s",0,"با بینی چه می‌کنیم؟","بو می‌کشیم","با بینی بو می‌کشیم.","بو",0,"sense:2",1],["s",0,"چرا دست‌ها را می‌شوییم؟","تا بیمار نشویم","دست تمیز ما را سالم نگه می‌دارد.","بیمار|میکروب|سالم",3,"sense:5",1],["t",1,"هوا را با چشم می‌بینیم.",0,"هوا را نمی‌بینیم، ولی دور ما هست.",3,"air",2],["t",0,"صدا را با چشم می‌شنویم.",0,"صدا را با گوش می‌شنویم.",0,"sense:3",1],["m",1,"مزه را با چه می‌فهمیم؟",["چشم","زبان","گوش","بینی"],1,"با زبان مزه را می‌فهمیم.",0,"sense:4",1],["m",1,"کدام آب را کثیف می‌کند؟",["ریختن زباله","آب خوردن","دست شستن","گل آب دادن"],0,"زباله آب را کثیف می‌کند.",3,"water",2],["m",1,"کدام جانور پرواز می‌کند؟",["ماهی","پرنده","گاو","گربه"],1,"پرنده با بال پرواز می‌کند.",2,"animal:2",1],["m",0,"باد چه را تکان می‌دهد؟",["برگ درخت","سنگ بزرگ","خانه","کوه"],0,"باد برگ درخت را تکان می‌دهد.",3,"wind",2],["m",0,"مسواک چه را تمیز می‌کند؟",["مو","دندان","ناخن","چشم"],1,"مسواک دندان را تمیز می‌کند.",3,"tooth",1],["m",1,"گیاه آب را با چه می‌گیرد؟",["برگ","گل","ریشه","میوه"],2,"ریشه آب را از خاک می‌گیرد.",1,"plant",1],["s",0,"چرا می‌خوابیم؟","تا استراحت کنیم","خواب ما را برای فردا آماده می‌کند.","استراحت|انرژی|آماده",3,"",1],["s",0,"یک جانور تخم‌گذار بگو.","مرغ","مرغ تخم می‌گذارد.","مرغ|پرنده|ماهی|لاک پشت",2,"animal:1",1],["t",1,"یخ در گرما آب می‌شود.",1,"گرما یخ را آب می‌کند.",3,"ice",2],["t",0,"ماه خودش نور دارد.",0,"ماه نور خورشید را نشان می‌دهد.",3,"earthmoon:sun",2]]};
 var TERM_Q={};
 D.forEach(function(d){
   if(d.g!==1)return;
@@ -3319,7 +3317,7 @@ function ensureAudioData(cb){
   };
   try{
     var sc=document.createElement("script");
-    sc.src="audio-data.js";
+    sc.src="audio-data.js?v=3";
     sc.async=true;
     sc.onload=finish;
     sc.onerror=finish;
@@ -3410,6 +3408,8 @@ function playRecordedClip(session){
   revokeSessionUrl(session);
   session.objectUrl=url;
   audio.src=url;
+  /* خواندن آرام‌تر برای کلاس اول؛ کش صدا هم با ?v=3 تازه می‌شود */
+  audio.playbackRate=0.85;
   /* اگر کلیپی نه پخش شد نه خطا داد، به صدای دستگاه برگرد */
   session.clipPlaying=false;
   if(session.recTimer)clearTimeout(session.recTimer);
@@ -4293,121 +4293,67 @@ function toast(msg,ms){
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on")},ms||4200);
 }
 
-/* ---------- navigation ---------- */
-var state={grade:1,period:1,periodGrades:[1,2,3],detail:null,term:0,detailTopic:-1,df:{hot:false,fig:false,type:"all",diff:0}};
+/* ---------- navigation: step wizard ---------- */
+var state={grade:1,period:1,periodGrades:[1,2,3],detail:null,term:0,detailTopic:-1,
+  df:{hot:false,fig:false,type:"all",diff:0},step:"grade",moreOpen:false,
+  qList:[],qPos:0,qState:{},practiceOrder:{}};
 var PERIODS={1:{grades:[1,2,3],title:"دوره اول دبستان"},2:{grades:[4,5,6],title:"دوره دوم دبستان"},3:{grades:[7,8,9],title:"متوسطه اول"},4:{grades:[10,11,12],title:"متوسطه دوم"}};
+function classLabel(g){return "کلاس "+GRADES[g].replace("پایه ","")}
 function syncTermControls(){
-  $$("#home-term .term-btn").forEach(function(b){
-    b.classList.toggle("active",+b.getAttribute("data-term")===state.term)});
   var ft=$("#f-term"),et=$("#e-term");
   if(ft)ft.value=String(state.term);
   if(et)et.value=String(state.term);
 }
-function setTerm(v){
-  state.term=v;syncTermControls();renderSubjects();renderPath();renderSearch();updateExamInfo();
-}
+function setTerm(v){state.term=v;syncTermControls();renderSearch();updateExamInfo()}
 function periodOf(g){return g<=3?1:g<=6?2:g<=9?3:4}
-function renderPath(){
-  var el=$("#path-bar");if(!el)return;
-  el.innerHTML=
-   '<button type="button" class="crumb" data-crumb="period"><small>دوره</small>'+PERIODS[state.period].title+'</button><span class="path-sep">←</span>'+
-   '<button type="button" class="crumb" data-crumb="grade"><small>پایه</small>'+GRADES[state.grade]+'</button><span class="path-sep">←</span>'+
-   '<span class="crumb current"><small>درس</small>از کارت‌های زیر انتخاب کن</span><span class="path-sep">←</span>'+
-   '<button type="button" class="crumb" data-crumb="term"><small>ترم</small>'+(state.term?termLabel(state.term):"همهٔ سال")+'</button><span class="path-sep">←</span>'+
-   '<span class="crumb"><small>فصل</small>داخل درس</span>';
-}
 function showView(name){
   stopSpeech();
   $$(".view").forEach(function(v){v.classList.toggle("on",v.id==="view-"+name)});
   $$("nav.tabs button").forEach(function(b){
     b.classList.toggle("active",b.getAttribute("data-nav")===name||(name==="detail"&&b.getAttribute("data-nav")==="home"));
   });
+  document.body.classList.toggle("in-flow",name==="home"||name==="detail");
   window.scrollTo(0,0);
 }
-
-/* ---------- home ---------- */
-function shapedCount(d){return d.q.filter(function(q,i){return !!figSpec(d,i)}).length}
-function renderStats(){
-  var qs=0,hot=0,shaped=0;
-  D.forEach(function(d){qs+=d.q.length;shaped+=shapedCount(d);d.t.forEach(function(t){if(t[2])hot++})});
-  var t1=BANK.filter(function(x){return x.term===1}).length;
-  var t2=BANK.filter(function(x){return x.term===2}).length;
-  $("#stats").innerHTML=
-    '<div class="stat"><b>'+faNum(12)+'</b><span>پایه، اول تا دوازدهم</span></div>'+
-    '<div class="stat"><b>'+faNum(D.length)+'</b><span>مجموعهٔ درسی</span></div>'+
-    '<div class="stat"><b>'+faNum(qs)+'</b><span>سؤال در بانک سؤال</span></div>'+
-    '<div class="stat"><b>'+faNum(shaped)+'</b><span>سؤال شکل‌دار</span></div>'+
-    '<div class="stat"><b>'+faNum(hot)+'</b><span>قسمت سؤال‌خیز</span></div>'+
-    '<div class="stat"><b>'+faNum(t1)+' / '+faNum(t2)+'</b><span>سؤال نیم‌سال اول / دوم</span></div>';
+function stepTop(backStep,path){
+  return '<div class="step-top">'+
+    (backStep?'<button type="button" class="step-back" data-step-back="'+backStep+'">'+icon("i-back")+'برگشت</button>':"")+
+    (path?'<span class="step-path">'+path+'</span>':"")+'</div>';
 }
-function renderGradeChips(){
-  $("#grade-chips").innerHTML=state.periodGrades.map(function(g){
-    return '<button type="button" class="chip'+(g<=3?" big":"")+(g===state.grade?" active":"")+'" data-grade="'+g+'">'+GRADES[g]+'</button>';
+function renderStep(){
+  var el=$("#step-body");if(!el)return;
+  if(state.step==="subject")renderSubjectStep(el);
+  else if(state.step==="term"&&state.detail)renderTermStep(el);
+  else renderGradeStep(el);
+}
+function renderGradeStep(el){
+  var groups=[1,2,3,4].map(function(p){
+    return '<div class="grade-group"><h3>'+PERIODS[p].title+'</h3><div class="grade-grid">'+
+      PERIODS[p].grades.map(function(g){
+        return '<button type="button" class="grade-card" data-step-grade="'+g+'"><b>'+faNum(g)+'</b>'+classLabel(g)+'</button>';
+      }).join("")+'</div></div>';
   }).join("");
+  el.innerHTML='<div class="step-wrap">'+
+    '<div class="step-mascot">'+mascotSlot("wave","young")+
+    '<div><h1 class="step-title" style="margin:0">کلاست را انتخاب کن</h1>'+
+    '<p>روی کلاست بزن تا مستقیم وارد درس‌ها شوی.</p></div></div>'+groups+'</div>';
 }
-function renderAgeBanner(){
-  var g=state.grade,age=ageOf(g);
-  var mood=g<=3?"wave":g<=6?"happy":"calm";
-  var msg=g===1?["کلاس اولی‌ها، خوش آمدید!","سؤال‌ها کوتاه و تصویری‌اند، گزینه‌ها بزرگ‌اند و دکمهٔ «بخوان» سؤال را با صدا می‌خواند. نیم‌سال اول فقط نشانه‌های آموخته‌شده تا همان مقطع را دارد."]
-    :g<=3?["دورهٔ اول دبستان","سؤال‌های کوتاه و تصویری با دکمه‌های بزرگ؛ دکمهٔ «بخوان» هم سؤال را با صدا می‌خواند."]
-    :g<=6?["دورهٔ دوم دبستان","تمرین مفهومی‌تر با شکل و مسئله؛ نیم‌سال اول و دوم را جدا انتخاب کن."]
-    :g<=9?["متوسطهٔ اول","تمرین متمرکز بر قسمت‌های سؤال‌خیز، شکل‌های هندسی و نمودارها؛ به تفکیک نیم‌سال."]
-    :["متوسطهٔ دوم","بانک سؤال تخصصی هر درس با شکل و نمودار آموزشی؛ به تفکیک نیم‌سال."];
-  var n1=bankOf(g).filter(function(x){return termMatch(x,1)}).length;
-  var n2=bankOf(g).filter(function(x){return termMatch(x,2)}).length;
-  $("#age-banner").innerHTML='<div class="age-banner">'+mascotSlot(mood,age)+
-    '<div><b>'+msg[0]+'</b><p>'+msg[1]+'</p>'+
-    '<p><span class="pill term1">نیم‌سال اول: '+faNum(n1)+' سؤال</span> '+
-    '<span class="pill term2">نیم‌سال دوم: '+faNum(n2)+' سؤال</span></p></div></div>';
-}
-function renderSubjects(){
-  renderAgeBanner();renderPath();
-  $("#subject-grid").innerHTML=subjectsOf(state.grade).map(function(d,di){
-    var m=SUBS[d.s],hot=d.t.filter(function(t){return t[2]}).length;
-    var termCount=bankOf(d.g,d.s).filter(function(x){return termMatch(x,state.term)}).length;
-    return '<button type="button" class="sub-card" style="animation-delay:'+Math.min(di*70,350)+'ms" data-open="'+d.g+":"+d.s+'">'+
+function renderSubjectStep(el){
+  var g=state.grade;
+  var cards=subjectsOf(g).map(function(d){
+    var m=SUBS[d.s];
+    return '<button type="button" class="subject-card" data-open="'+d.g+":"+d.s+'">'+
       '<span class="s-ic" style="background:'+m.bg+';color:'+m.fg+'">'+icon(m.icon)+'</span>'+
-      '<h3>'+m.name+' '+GRADES[d.g]+'</h3><p>'+m.desc+'</p>'+
-      '<span class="meta"><span class="pill">'+faNum(d.t.length)+' قسمت مهم</span>'+
-      '<span class="pill green">'+faNum(d.q.length)+' سؤال در بانک</span>'+
-       '<span class="pill hot">'+faNum(hot)+' قسمت سؤال‌خیز</span>'+(shapedCount(d)?'<span class="pill shape">'+faNum(shapedCount(d))+' سؤال شکل‌دار</span>':"")+
-      '<span class="pill term'+state.term+'">'+(state.term?termLabel(state.term)+": "+faNum(termCount)+" سؤال":"نیم‌سال اول و دوم جدا")+'</span></span></button>';
+      '<span><h3>'+m.name+'</h3><p>'+faNum(d.q.length)+' سؤال · '+faNum(d.t.length)+' قسمت مهم</p></span></button>';
   }).join("");
+  el.innerHTML='<div class="step-wrap '+ageClass(g)+'">'+stepTop("grade",classLabel(g))+
+    '<h1 class="step-title">درس را انتخاب کن</h1>'+
+    '<p class="step-sub">روی درس بزن تا وارد انتخاب ترم شوی.</p>'+
+    '<div class="subject-grid">'+cards+'</div></div>';
 }
-function renderHot(){
-  var all=[];
-  D.forEach(function(d){d.t.forEach(function(t,i){if(t[2]&&t[1]===3)all.push({g:d.g,s:d.s,t:t,ref:refOf(d,i),term:topicTerm(d,i)})})});
-  var picked=[],step=all.length/8;
-  for(var i=0;i<8;i++)picked.push(all[Math.floor(i*step)]);
-  $("#hot-grid").innerHTML=picked.map(function(x){
-    return '<button type="button" class="hot-card" data-open="'+x.g+":"+x.s+'">'+hotBadge()+
-      ' <span class="pill term'+x.term+'">'+termLabel(x.term)+'</span>'+
-      '<b>'+esc(x.t[0])+'</b><small>'+SUBS[x.s].name+' · '+GRADES[x.g]+'</small><br>'+refHtml(x.ref)+'</button>';
-  }).join("");
-}
-
-/* ---------- detail ---------- */
-function openDetail(g,s,flashQ,keepFilters){
-  var d=findSub(g,s);if(!d)return;
-  if(!keepFilters){state.detailTopic=-1;state.df={hot:false,fig:false,type:"all",diff:0}}
-  state.detail=d;state.grade=g;state.period=periodOf(g);state.periodGrades=PERIODS[state.period].grades.slice();
-  if(typeof flashQ==="number"&&flashQ>=0){
-    var fx=bankOf(g,s)[flashQ];
-    if(fx&&!termMatch(fx,state.term)){state.term=0;syncTermControls()}
-  }
-  var m=SUBS[s];
-  var topics=d.t.map(function(t,i){
-    var tt=topicTerm(d,i);
-    var cnt=bankOf(g,s).filter(function(x){return x.topicIndex===i&&termMatch(x,state.term)}).length;
-    return '<button type="button" class="topic'+(state.detailTopic===i?" selected":"")+'" data-topic-filter="'+i+'"><div class="t-top">'+(t[2]?hotBadge():'<span class="pill">قسمت مهم</span>')+
-      '<span class="pill term'+tt+'">'+termLabel(tt)+'</span>'+impHtml(t[1])+
-      '<span class="pill green">'+faNum(cnt)+' سؤال</span></div>'+
-      '<h3>'+esc(t[0])+'</h3><p>'+esc(t[3])+'</p>'+refHtml(refOf(d,i))+
-      '<p style="margin:8px 0 0;font-weight:700;color:var(--blue)">دیدن سؤال‌های این فصل ←</p></button>';
-  }).join("");
-  state.practiceOrder={};
-  var bankItems=bankOf(g,s);
-  var shownIdx=d.q.map(function(q,i){return i}).filter(function(i){
+function filteredIdx(d){
+  var bankItems=bankOf(d.g,d.s);
+  return d.q.map(function(q,i){return i}).filter(function(i){
     var x=bankItems[i];
     if(!termMatch(x,state.term))return false;
     if(state.detailTopic>=0&&x.topicIndex!==state.detailTopic)return false;
@@ -4417,40 +4363,25 @@ function openDetail(g,s,flashQ,keepFilters){
     if(state.df.diff&&x.difficulty!==state.df.diff)return false;
     return true;
   });
-  var questions=shownIdx.map(function(i,vi){
-    var q=d.q[i];
-    var fig=figSpec(d,i);
-    var bx=bankItems[i];
-    var head='<div class="q-head"><span class="q-num">سؤال '+faNum(i+1)+'</span>'+typePill(q)+
-      (q[1]?hotBadge():"")+(fig?shapePill():"")+metaPills(bx)+'</div>'+refHtml(bx.ref);
-    var order=null,displayOpts=null;
-    if(q[0]==="m"){order=shuffle([0,1,2,3]);state.practiceOrder[i]=order;
-      displayOpts=order.map(function(j){return q[3][j]})}
-    var body='<div class="q-toprow"><p class="q-text">'+esc(q[2])+'</p>'+readBtnHtml(q,displayOpts,g,{s:s,qi:i,order:order})+'</div>'+figHtml(fig);
-    if(q[0]==="m"){
-      var shortOpts=displayOpts.every(function(o){return o.length<=14});
-      body+='<div class="opts'+(shortOpts?" opts-short":"")+'">'+order.map(function(j,pos){
-        return '<button type="button" class="opt-btn" data-opt-btn="'+i+'" data-choice="'+j+'">'+faNum(pos+1)+') '+esc(q[3][j])+'</button>';
-      }).join("")+'</div>';
-    }else if(q[0]==="t"){
-      body+='<div class="tf-row">'+
-        '<button type="button" class="tf-btn" data-tf-btn="'+i+'" data-choice="1">'+icon("i-check")+'صحیح</button>'+
-        '<button type="button" class="tf-btn" data-tf-btn="'+i+'" data-choice="0">'+icon("i-x")+'غلط</button></div>';
-    }
-    var tail='<div class="feedback" id="fb-'+i+'" role="status"></div>';
-    if(q[0]==="s"){
-      tail+='<button type="button" class="reveal" data-reveal="'+i+'">دیدن پاسخ و توضیح</button>'+
-        '<div class="answer" id="ans-'+i+'"><b>پاسخ نمونه: '+esc(q[3])+'</b>'+
-        (s==="math"?solutionHtml({g:g,s:s,q:q,qi:i}):'<p>'+esc(q[4])+'</p>')+'</div>';
-    }else{
-      tail+='<button type="button" class="reveal" data-giveup="'+i+'">دیدن پاسخ درست</button>'+
-        '<button type="button" class="retry" data-retry="'+i+'">دوباره تلاش کن</button>';
-    }
-    return '<article class="q-card" style="animation-delay:'+Math.min(vi*45,360)+'ms" id="qcard-'+i+'">'+head+body+tail+'</article>';
+}
+function renderTermStep(el){
+  var d=state.detail,g=d.g,s=d.s,m=SUBS[s];
+  var bankItems=bankOf(g,s);
+  var count=filteredIdx(d).length;
+  var terms=[[1,"ترم اول"],[2,"ترم دوم"],[0,"کل سال"]].map(function(v){
+    var n=bankItems.filter(function(x){return termMatch(x,v[0])}).length;
+    return '<button type="button" class="term-pick'+(state.term===v[0]?" active":"")+'" data-term-pick="'+v[0]+'">'+
+      v[1]+'<small>'+faNum(n)+' سؤال</small></button>';
   }).join("");
-  if(!shownIdx.length)questions='<div class="empty">'+mascotSlot("think",ageOf(g))+
-    '<b>با این انتخاب‌ها سؤالی نیست.</b><br>فیلترها را کمتر کن یا همهٔ فصل‌ها را ببین.'+
-    '<br><button type="button" class="clear-filters" data-clear-detail style="margin-top:12px">حذف همهٔ فیلترها</button></div>';
+  var topics=d.t.map(function(t,i){
+    var tt=topicTerm(d,i);
+    var cnt=bankItems.filter(function(x){return x.topicIndex===i&&termMatch(x,state.term)}).length;
+    return '<button type="button" class="topic'+(state.detailTopic===i?" selected":"")+'" data-topic-filter="'+i+'"><div class="t-top">'+
+      (t[2]?hotBadge():'<span class="pill">قسمت مهم</span>')+
+      '<span class="pill term'+tt+'">'+termLabel(tt)+'</span>'+impHtml(t[1])+
+      '<span class="pill green">'+faNum(cnt)+' سؤال</span></div>'+
+      '<h3>'+esc(t[0])+'</h3><p>'+esc(t[3])+'</p>'+refHtml(refOf(d,i))+'</button>';
+  }).join("");
   var df=state.df;
   function fchip(attr,val,label,cls,active){
     return '<button type="button" class="fchip '+(cls||"")+(active?" active":"")+'" data-df="'+attr+'" data-dfv="'+val+'">'+label+'</button>';
@@ -4472,98 +4403,175 @@ function openDetail(g,s,flashQ,keepFilters){
       fchip("hot",df.hot?0:1,"سؤال‌خیز","hot-chip",df.hot)+
       fchip("fig",df.fig?0:1,"شکل‌دار","fig-chip",df.fig)+
       '<button type="button" class="clear-filters" data-clear-detail>حذف همهٔ فیلترها</button></div></div>';
-  var detailPath='<div class="path-bar" aria-label="مسیر انتخاب">'+
-    '<button type="button" class="crumb" data-crumb-detail="period"><small>دوره</small>'+PERIODS[state.period].title+'</button><span class="path-sep">←</span>'+
-    '<button type="button" class="crumb" data-crumb-detail="grade"><small>پایه</small>'+GRADES[g]+'</button><span class="path-sep">←</span>'+
-    '<span class="crumb current"><small>درس</small>'+m.name+'</span><span class="path-sep">←</span>'+
-    '<button type="button" class="crumb" data-crumb-detail="term"><small>ترم</small>'+(state.term?termLabel(state.term):"همهٔ سال")+'</button><span class="path-sep">←</span>'+
-    '<span class="crumb"><small>فصل</small>'+(state.detailTopic>=0?esc(d.t[state.detailTopic][0]):"همهٔ فصل‌ها")+'</span></div>';
-  var detailEl=$("#detail-body");detailEl.className=ageClass(g);
-  var termBar='<div class="term-wrap"><div class="term-label">'+icon("i-cal")+'کدام نیم‌سال را تمرین می‌کنی؟</div>'+
-    '<div class="term-bar" role="group" aria-label="انتخاب نیم‌سال در این درس">'+
-    [0,1,2].map(function(v){
-      var n=bankItems.filter(function(x){return termMatch(x,v)}).length;
-      var lab=v===0?"همهٔ سال":termLabel(v);
-      return '<button type="button" class="term-btn'+(state.term===v?" active":"")+'" data-term-detail="'+v+'">'+
-        lab+'<small>'+faNum(n)+' سؤال</small></button>';
-    }).join("")+'</div></div>';
-  detailEl.innerHTML=detailPath+
-    '<div class="detail-head">'+mascotSlot(g<=3?"wave":g<=6?"happy":"calm",ageOf(g))+
-    '<div><h2>'+m.name+' '+GRADES[g]+'</h2><p>'+m.desc+' — قسمت‌های مهم کتاب با شمارهٔ فصل و صفحه و نمونه‌سؤال با پاسخ'+
-    (g===1?'؛ سؤال‌ها کوتاه و تصویری‌اند و دکمهٔ «بخوان» دارند.':g<=3?'؛ دکمهٔ «بخوان» سؤال را با صدا می‌خواند.':'')+'</p></div>'+
-    '<span class="spacer"></span><button type="button" class="btn coral" data-exam-sub="'+g+":"+s+'">'+icon("i-exam")+'آزمون این درس</button></div>'+
-    '<h2 class="sec">قسمت‌های مهم و سؤال‌خیز کتاب</h2>'+
-    '<p class="sec-sub">نشان «سؤال‌خیز» یعنی این قسمت در امتحان‌های مدرسه زیاد سؤال می‌آید؛ درجهٔ اهمیت، شمارهٔ فصل/درس و بازهٔ صفحهٔ هر قسمت هم روی کارت آن مشخص است.</p>'+
-    '<p class="basis-note">مبنای شمارهٔ فصل/درس و صفحه: فهرست و ساختار کتاب‌های درسی چاپ ۱۴۰۴ و ۱۴۰۵. در چاپ‌های دیگر ممکن است صفحه‌ها چند صفحه جابه‌جا شوند؛ هرجا بازهٔ دقیق صفحه قابل راستی‌آزمایی نبوده، کنار آن برچسب «تقریبی» آمده است.'+
-    (s==="fa"?' در فارسی، مهارت‌هایی مثل دستور زبان و نگارش در همهٔ فصل‌ها تمرین می‌شوند؛ برای همین بازهٔ کل کتاب یا کتاب نگارش برایشان آمده است.':"")+
-    (g>=7?' در متوسطه، شمارهٔ فصل بر اساس ساختار رایج کتاب همان پایه است و بازهٔ صفحه به دلیل تفاوت چاپ و رشته «تقریبی» علامت خورده است. شکل‌های سؤال‌ها آموزشی و اصیل‌اند و تصویر خود کتاب درسی نیستند.':"")+'</p>'+
-    '<div class="topics">'+topics+'</div>'+
-    '<h2 class="sec" id="detail-qs">بانک سؤال این درس ('+faNum(shownIdx.length)+' سؤال'+
-      (state.term?' در '+termLabel(state.term):' در همهٔ سال')+
-      (state.detailTopic>=0?' · '+esc(d.t[state.detailTopic][0]):'')+')</h2>'+
-    termBar+filterBar+
-    '<p class="sec-sub" style="margin-top:12px">هر سؤال برچسب قسمت مهم کتاب، نیم‌سال، سطح دشواری، سؤال‌خیز و شکل‌دار بودن دارد. برچسب «هر دو نیم‌سال» یعنی آن مهارت یا قسمت در هر دو نیم‌سال تمرین می‌شود. روی گزینه یا دکمهٔ «صحیح/غلط» بزن؛ همان لحظه سبز یعنی درست و قرمز یعنی غلط و توضیح پاسخ را می‌بینی. آزمون این درس هر بار به‌صورت تصادفی از همین بانک و همین نیم‌سال ساخته می‌شود.</p>'+
-    '<div class="q-list">'+questions+'</div>';
-  showView("detail");
+  el.innerHTML='<div class="step-wrap '+ageClass(g)+'">'+
+    stepTop("subject",classLabel(g)+" ← "+m.name)+
+    '<h1 class="step-title">'+m.name+' '+classLabel(g)+'</h1>'+
+    '<p class="step-sub">کدام ترم را تمرین می‌کنی؟ بعد «شروع» را بزن؛ سؤال‌ها یکی‌یکی می‌آیند.</p>'+
+    '<div class="term-grid" role="group" aria-label="انتخاب ترم">'+terms+'</div>'+
+    '<button type="button" class="btn coral start-btn" data-start-practice'+(count?"":" disabled")+'>'+
+      (count?"شروع تمرین ("+faNum(count)+" سؤال)":"با این انتخاب‌ها سؤالی نیست")+'</button>'+
+    '<button type="button" class="btn ghost more-btn" data-more-toggle aria-expanded="'+(state.moreOpen?"true":"false")+'">گزینه‌های بیشتر'+(state.moreOpen?" ▴":" ▾")+'</button>'+
+    '<div class="more-panel'+(state.moreOpen?" on":"")+'">'+
+      '<h2 class="sec" style="margin-top:0">قسمت‌های مهم و سؤال‌خیز کتاب</h2>'+
+      '<p class="basis-note">مبنای شمارهٔ فصل/درس و صفحه: فهرست و ساختار کتاب‌های درسی چاپ ۱۴۰۴ و ۱۴۰۵؛ در چاپ‌های دیگر ممکن است صفحه‌ها چند صفحه جابه‌جا شوند و هرجا بازهٔ دقیق قابل راستی‌آزمایی نبوده، برچسب «تقریبی» آمده است.</p>'+
+      '<div class="topics">'+topics+'</div>'+filterBar+
+      '<button type="button" class="btn ghost more-btn" data-exam-sub="'+g+":"+s+'">'+icon("i-exam")+'آزمون تصادفی این درس</button>'+
+    '</div></div>';
+}
+/* سازگاری با فراخوانی‌های قبلی */
+function renderStats(){}
+function renderHot(){}
+function renderGradeChips(){renderStep()}
+function renderSubjects(){renderStep()}
+function renderPath(){}
+function shapedCount(d){return d.q.filter(function(q,i){return !!figSpec(d,i)}).length}
+
+/* ---------- detail: one question at a time ---------- */
+function openDetail(g,s,flashQ,keepFilters){
+  var d=findSub(g,s);if(!d)return;
+  if(!keepFilters){state.detailTopic=-1;state.df={hot:false,fig:false,type:"all",diff:0};state.moreOpen=false}
+  state.detail=d;state.grade=g;state.period=periodOf(g);state.periodGrades=PERIODS[state.period].grades.slice();
   if(typeof flashQ==="number"&&flashQ>=0){
-    setTimeout(function(){
-      var el=$("#qcard-"+flashQ);
-      if(el){el.classList.add("flash");el.scrollIntoView({behavior:"smooth",block:"center"})}
-    },80);
+    var fx=bankOf(g,s)[flashQ];
+    if(fx&&!termMatch(fx,state.term)){state.term=0;syncTermControls()}
+    startPractice(flashQ);
+    return;
   }
+  state.step="term";
+  renderStep();
+  showView("home");
+}
+function startPractice(flashQ){
+  var d=state.detail;if(!d)return;
+  state.qList=filteredIdx(d);
+  state.qState={};state.practiceOrder={};
+  state.qList.forEach(function(i){
+    if(d.q[i][0]==="m")state.practiceOrder[i]=shuffle([0,1,2,3]);
+  });
+  state.qPos=0;
+  if(typeof flashQ==="number"){
+    var pos=state.qList.indexOf(flashQ);
+    if(pos>=0)state.qPos=pos;
+  }
+  renderQuestion();
+}
+function renderQuestion(){
+  var d=state.detail;if(!d)return;
+  var g=d.g,s=d.s,m=SUBS[s];
+  var el=$("#detail-body");el.className=ageClass(g);
+  var path=classLabel(g)+" ← "+m.name+(state.term?" ← "+(state.term===1?"ترم اول":"ترم دوم"):" ← کل سال");
+  if(!state.qList.length||state.qPos>=state.qList.length){
+    var answered=Object.keys(state.qState).filter(function(k){return state.qState[k].choice!==undefined||state.qState[k].revealed}).length;
+    el.innerHTML='<div class="step-wrap">'+stepTop("term",path)+
+      '<div class="end-card">'+mascotSlot("cheer",ageOf(g))+
+      '<h2>آفرین! تمام شد</h2><p>'+faNum(state.qList.length)+' سؤال را دیدی'+
+      (answered?" و به "+faNum(answered)+" سؤال پاسخ دادی":"")+'.</p>'+
+      '<div class="end-actions">'+
+      '<button type="button" class="btn coral" data-restart-practice>شروع دوباره</button>'+
+      '<button type="button" class="btn ghost" data-back-subjects>برگشت به درس‌ها</button>'+
+      '</div></div></div>';
+    showView("detail");
+    return;
+  }
+  var i=state.qList[state.qPos],q=d.q[i],fig=figSpec(d,i),bx=bankOf(g,s)[i];
+  var order=q[0]==="m"?(state.practiceOrder[i]||[0,1,2,3]):null;
+  var displayOpts=order?order.map(function(j){return q[3][j]}):null;
+  var head='<div class="q-head">'+
+    typePill(q)+(q[1]?hotBadge():"")+(fig?shapePill():"")+
+    '<span class="pill violet">'+esc(bx.topic)+'</span></div>';
+  var body='<div class="q-toprow"><p class="q-text">'+esc(q[2])+'</p>'+
+    readBtnHtml(q,displayOpts,g,{s:s,qi:i,order:order})+'</div>'+figHtml(fig);
+  if(q[0]==="m"){
+    var shortOpts=displayOpts.every(function(o){return o.length<=14});
+    body+='<div class="opts'+(shortOpts?" opts-short":"")+'">'+order.map(function(j,pos){
+      return '<button type="button" class="opt-btn" data-opt-btn="'+i+'" data-choice="'+j+'">'+faNum(pos+1)+') '+esc(q[3][j])+'</button>';
+    }).join("")+'</div>';
+  }else if(q[0]==="t"){
+    body+='<div class="tf-row">'+
+      '<button type="button" class="tf-btn" data-tf-btn="'+i+'" data-choice="1">'+icon("i-check")+'صحیح</button>'+
+      '<button type="button" class="tf-btn" data-tf-btn="'+i+'" data-choice="0">'+icon("i-x")+'غلط</button></div>';
+  }
+  var tail='<div class="feedback" id="fb-'+i+'" role="status"></div>';
+  if(q[0]==="s"){
+    tail+='<button type="button" class="reveal" data-reveal="'+i+'">دیدن پاسخ و توضیح</button>'+
+      '<div class="answer" id="ans-'+i+'"><b>پاسخ نمونه: '+esc(q[3])+'</b>'+
+      (s==="math"?solutionHtml({g:g,s:s,q:q,qi:i}):'<p>'+esc(q[4])+'</p>')+'</div>';
+  }else{
+    tail+='<button type="button" class="reveal" data-giveup="'+i+'">دیدن پاسخ درست</button>'+
+      '<button type="button" class="retry" data-retry="'+i+'">دوباره تلاش کن</button>';
+  }
+  var pct=Math.round((state.qPos+1)/state.qList.length*100);
+  el.innerHTML='<div class="step-wrap">'+stepTop("term",path)+
+    '<div class="q-progress-text">سؤال '+faNum(state.qPos+1)+' از '+faNum(state.qList.length)+'</div>'+
+    '<div class="q-progress"><i style="width:'+pct+'%"></i></div>'+
+    '<article class="q-card" id="qcard-'+i+'">'+head+body+tail+'</article>'+
+    '<div class="q-nav">'+
+      '<button type="button" class="btn ghost" data-q-prev'+(state.qPos===0?" disabled":"")+'>قبلی</button>'+
+      '<button type="button" class="btn primary" data-q-next>'+
+        (state.qPos===state.qList.length-1?"تمام کردن":"سؤال بعدی")+'</button>'+
+    '</div></div>';
+  applyPracticeState(i);
+  showView("detail");
 }
 function practiceCorrectText(i,q){
   if(q[0]!=="m")return correctText(q);
   var order=(state.practiceOrder||{})[i]||[0,1,2,3];
   return "گزینهٔ "+faNum(order.indexOf(q[4])+1)+" — "+q[3][q[4]];
 }
-function practiceAnswer(i,choice){
-  var q=state.detail.q[i];
+function applyPracticeState(i){
+  var st=state.qState[i];if(!st)return;
+  var d=state.detail,q=d.q[i],card=$("#qcard-"+i);if(!card)return;
+  if(q[0]==="s"){
+    if(st.revealed){
+      var ans=$("#ans-"+i);if(ans)ans.classList.add("on");
+      var rev=$('[data-reveal="'+i+'"]',card);if(rev)rev.textContent="پنهان کردن پاسخ";
+    }
+    return;
+  }
+  if(st.choice===undefined&&!st.gaveUp)return;
   var correct=q[0]==="m"?q[4]:q[3];
-  var ok=(choice===correct);
-  var card=$("#qcard-"+i);
   $$("[data-opt-btn],[data-tf-btn]",card).forEach(function(b){
     b.disabled=true;
     var c=+b.getAttribute("data-choice");
     if(c===correct)b.classList.add("is-correct");
-    else if(c===choice)b.classList.add("is-wrong");
+    else if(st.choice!==undefined&&c===st.choice)b.classList.add("is-wrong");
   });
   var fb=$("#fb-"+i);
-  fb.className="feedback on "+(ok?"ok":"no");
-  fb.innerHTML=feedbackHtml(ok?"cheer":"oops",
-    "<b>"+(ok?(state.detail.g<=6?"آفرین! درست است. ستاره گرفتی!":"درست است. آفرین!"):"اشکالی ندارد؛ این بار نشد.")+"</b> پاسخ درست: "+esc(practiceCorrectText(i,q))+
-    (state.detail.s==="math"?"":"<p>"+esc(explainText(q))+"</p>"),state.detail.g,
-    {g:state.detail.g,s:state.detail.s,q:q,qi:i});
-  playFx(ok?"correct":"wrong");
+  if(st.gaveUp){
+    fb.className="feedback on ok";
+    fb.innerHTML=feedbackHtml("think",
+      "<b>پاسخ درست: "+esc(practiceCorrectText(i,q))+"</b>"+
+      (d.s==="math"?"":"<p>"+esc(explainText(q))+"</p>"),d.g,{g:d.g,s:d.s,q:q,qi:i});
+  }else{
+    var ok=(st.choice===correct);
+    fb.className="feedback on "+(ok?"ok":"no");
+    fb.innerHTML=feedbackHtml(ok?"cheer":"oops",
+      "<b>"+(ok?(d.g<=6?"آفرین! درست است. ستاره گرفتی!":"درست است. آفرین!"):"اشکالی ندارد؛ این بار نشد.")+"</b> پاسخ درست: "+esc(practiceCorrectText(i,q))+
+      (d.s==="math"?"":"<p>"+esc(explainText(q))+"</p>"),d.g,{g:d.g,s:d.s,q:q,qi:i});
+  }
   var gu=$('[data-giveup="'+i+'"]',card);if(gu)gu.style.display="none";
   var rt=$('[data-retry="'+i+'"]',card);if(rt)rt.classList.add("on");
 }
-function practiceGiveUp(i){
+function practiceAnswer(i,choice){
+  var st=state.qState[i]||{};
+  if(st.choice!==undefined||st.gaveUp)return;
+  st.choice=choice;state.qState[i]=st;
   var q=state.detail.q[i];
   var correct=q[0]==="m"?q[4]:q[3];
-  var card=$("#qcard-"+i);
-  $$("[data-opt-btn],[data-tf-btn]",card).forEach(function(b){
-    b.disabled=true;
-    if(+b.getAttribute("data-choice")===correct)b.classList.add("is-correct");
-  });
-  var fb=$("#fb-"+i);
-  fb.className="feedback on ok";
-  fb.innerHTML=feedbackHtml("think",
-    "<b>پاسخ درست: "+esc(practiceCorrectText(i,q))+"</b>"+
-    (state.detail.s==="math"?"":"<p>"+esc(explainText(q))+"</p>"),state.detail.g,
-    {g:state.detail.g,s:state.detail.s,q:q,qi:i});
-  var gu=$('[data-giveup="'+i+'"]',card);if(gu)gu.style.display="none";
-  var rt=$('[data-retry="'+i+'"]',card);if(rt)rt.classList.add("on");
+  playFx(choice===correct?"correct":"wrong");
+  applyPracticeState(i);
+}
+function practiceGiveUp(i){
+  var st=state.qState[i]||{};
+  if(st.choice!==undefined||st.gaveUp)return;
+  st.gaveUp=true;state.qState[i]=st;
+  applyPracticeState(i);
 }
 function practiceRetry(i){
-  var card=$("#qcard-"+i);
-  $$("[data-opt-btn],[data-tf-btn]",card).forEach(function(b){
-    b.disabled=false;b.classList.remove("is-correct","is-wrong");
-  });
-  var fb=$("#fb-"+i);fb.className="feedback";fb.innerHTML="";
-  var gu=$('[data-giveup="'+i+'"]',card);if(gu)gu.style.display="";
-  var rt=$('[data-retry="'+i+'"]',card);if(rt)rt.classList.remove("on");
+  delete state.qState[i];
+  renderQuestion();
 }
+
 
 /* ---------- search ---------- */
 function renderSearch(){
@@ -5039,11 +5047,9 @@ function goToPack(id){
   closeBuy();
   var g=pack.grades[0];
   state.grade=g;state.period=periodOf(g);state.periodGrades=PERIODS[state.period].grades.slice();
-  $("#pick-title").textContent=PERIODS[state.period].title+" — پایه و درس را انتخاب کن";
-  renderGradeChips();renderSubjects();
+  state.step="subject";renderStep();
   showView("home");
-  setTimeout(function(){var el=$("#pick-title");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60);
-  toast("دسترسی «"+pack.name+"» فعال است؛ پایه و درس را انتخاب کن.");
+  toast("دسترسی «"+pack.name+"» فعال است؛ درس را انتخاب کن.");
 }
 function closeBuy(){
   if(buyState.processing)return;
@@ -5056,6 +5062,25 @@ document.addEventListener("pointerdown",function(){
 },{passive:true});
 document.addEventListener("click",function(e){
   if(e.target.closest("#sound-toggle")){toggleSound();return}
+  var stepGrade=e.target.closest("[data-step-grade]");
+  if(stepGrade){
+    state.grade=+stepGrade.getAttribute("data-step-grade");
+    state.period=periodOf(state.grade);state.periodGrades=PERIODS[state.period].grades.slice();
+    state.step="subject";renderStep();showView("home");return;
+  }
+  var stepBack=e.target.closest("[data-step-back]");
+  if(stepBack){
+    state.step=stepBack.getAttribute("data-step-back");
+    renderStep();showView("home");return;
+  }
+  var termPick=e.target.closest("[data-term-pick]");
+  if(termPick){setTerm(+termPick.getAttribute("data-term-pick"));renderStep();return}
+  if(e.target.closest("[data-more-toggle]")){state.moreOpen=!state.moreOpen;renderStep();return}
+  if(e.target.closest("[data-start-practice]")){startPractice();return}
+  if(e.target.closest("[data-q-next]")){stopSpeech();state.qPos++;renderQuestion();return}
+  if(e.target.closest("[data-q-prev]")){stopSpeech();if(state.qPos>0)state.qPos--;renderQuestion();return}
+  if(e.target.closest("[data-restart-practice]")){startPractice();return}
+  if(e.target.closest("[data-back-subjects]")){state.step="subject";renderStep();showView("home");return}
   var buyAct=e.target.closest("[data-buy-action]");
   if(buyAct){
     var act=buyAct.getAttribute("data-buy-action");
@@ -5068,26 +5093,14 @@ document.addEventListener("click",function(e){
     else if(act==="go-pack")goToPack(buyingPack.id);
     return;
   }
-  var crumb=e.target.closest("[data-crumb]");
-  if(crumb){
-    var c=crumb.getAttribute("data-crumb");
-    var target=c==="period"?$(".periods"):c==="grade"?$("#grade-chips"):$("#home-term");
-    if(target)target.scrollIntoView({behavior:"smooth",block:"center"});
-    return;
-  }
-  var crumbD=e.target.closest("[data-crumb-detail]");
-  if(crumbD){
-    var cd=crumbD.getAttribute("data-crumb-detail");
-    if(cd==="term"){var tb=$("#detail-qs");if(tb)tb.scrollIntoView({behavior:"smooth",block:"start"})}
-    else{renderGradeChips();renderSubjects();showView("home");
-      setTimeout(function(){var pt=$("#pick-title");if(pt)pt.scrollIntoView({behavior:"smooth",block:"start"})},60)}
-    return;
-  }
+  var crumb=e.target.closest("[data-crumb],[data-crumb-detail]");
+  if(crumb){state.step="grade";renderStep();showView("home");return}
   var topicF=e.target.closest("[data-topic-filter]");
   if(topicF&&state.detail){
-    state.detailTopic=+topicF.getAttribute("data-topic-filter");
+    var tv=+topicF.getAttribute("data-topic-filter");
+    state.detailTopic=(state.detailTopic===tv?-1:tv);
+    state.moreOpen=true;
     openDetail(state.detail.g,state.detail.s,undefined,true);
-    setTimeout(function(){var dq2=$("#detail-qs");if(dq2)dq2.scrollIntoView({behavior:"smooth",block:"start"})},60);
     return;
   }
   var dfBtn=e.target.closest("[data-df]");
@@ -5098,14 +5111,13 @@ document.addEventListener("click",function(e){
     else if(k==="diff")state.df.diff=+v;
     else if(k==="hot")state.df.hot=v==="1";
     else if(k==="fig")state.df.fig=v==="1";
+    state.moreOpen=true;
     openDetail(state.detail.g,state.detail.s,undefined,true);
-    setTimeout(function(){var dq3=$("#detail-qs");if(dq3)dq3.scrollIntoView({behavior:"smooth",block:"start"})},60);
     return;
   }
   if(e.target.closest("[data-clear-detail]")&&state.detail){
-    state.detailTopic=-1;state.df={hot:false,fig:false,type:"all",diff:0};
+    state.detailTopic=-1;state.df={hot:false,fig:false,type:"all",diff:0};state.moreOpen=true;
     openDetail(state.detail.g,state.detail.s,undefined,true);
-    setTimeout(function(){var dq4=$("#detail-qs");if(dq4)dq4.scrollIntoView({behavior:"smooth",block:"start"})},60);
     return;
   }
   if(e.target.closest("[data-clear-search]")||e.target.id==="f-clear"){
@@ -5113,15 +5125,8 @@ document.addEventListener("click",function(e){
   }
   var sayBtn=e.target.closest("[data-say]");
   if(sayBtn){speakText(sayBtn.getAttribute("data-say"),sayBtn,sayBtn.getAttribute("data-grade"),sayBtn.getAttribute("data-audio"));return}
-  var termBtn=e.target.closest("[data-term]");
-  if(termBtn){setTerm(+termBtn.getAttribute("data-term"));return}
-  var termDetail=e.target.closest("[data-term-detail]");
-  if(termDetail&&state.detail){
-    setTerm(+termDetail.getAttribute("data-term-detail"));
-    openDetail(state.detail.g,state.detail.s,undefined,true);
-    var dq=$("#detail-qs");if(dq)dq.scrollIntoView({behavior:"smooth",block:"start"});
-    return;
-  }
+  var termBtn=e.target.closest("[data-term],[data-term-detail]");
+  if(termBtn){setTerm(+termBtn.getAttribute(termBtn.hasAttribute("data-term")?"data-term":"data-term-detail"));renderStep();return}
   var optBtn=e.target.closest("[data-opt-btn],[data-tf-btn]");
   if(optBtn&&!optBtn.disabled){
     practiceAnswer(+optBtn.getAttribute(optBtn.hasAttribute("data-opt-btn")?"data-opt-btn":"data-tf-btn"),
@@ -5146,20 +5151,18 @@ document.addEventListener("click",function(e){
     return;
   }
   var nav=e.target.closest("[data-nav]");
-  if(nav){showView(nav.getAttribute("data-nav"));return}
-  var per=e.target.closest("[data-period]");
-  if(per){
-    var p=+per.getAttribute("data-period");
-    state.period=p;
-    state.periodGrades=PERIODS[p].grades.slice();
-    state.grade=state.periodGrades[0];
-    $("#pick-title").textContent=PERIODS[p].title+" — پایه و درس را انتخاب کن";
-    renderGradeChips();renderSubjects();
-    $("#pick-title").scrollIntoView({behavior:"smooth",block:"start"});
-    return;
+  if(nav){
+    var nv=nav.getAttribute("data-nav");
+    if(nv==="home"){state.step="grade";renderStep()}
+    showView(nv);return;
   }
+  var per=e.target.closest("[data-period]");
+  if(per){state.step="grade";renderStep();showView("home");return}
   var chip=e.target.closest("[data-grade]");
-  if(chip){state.grade=+chip.getAttribute("data-grade");state.period=periodOf(state.grade);renderGradeChips();renderSubjects();return}
+  if(chip){
+    state.grade=+chip.getAttribute("data-grade");state.period=periodOf(state.grade);
+    state.step="subject";renderStep();showView("home");return;
+  }
   var open=e.target.closest("[data-open]");
   if(open){
     var parts=open.getAttribute("data-open").split(":");
@@ -5172,6 +5175,7 @@ document.addEventListener("click",function(e){
     var i=rev.getAttribute("data-reveal"), ans=$("#ans-"+i);
     var on=ans.classList.toggle("on");
     rev.textContent=on?"پنهان کردن پاسخ":"دیدن پاسخ و توضیح";
+    var rst=state.qState[+i]||{};rst.revealed=on;state.qState[+i]=rst;
     return;
   }
   var ex=e.target.closest("[data-exam-sub]");
@@ -5190,7 +5194,8 @@ function clearSearchFilters(){
   $("#f-type").value="all";$("#f-diff").value="0";$("#f-hot").checked=false;
   setTerm(0);renderSearch();
 }
-$("#home-search").addEventListener("submit",function(e){
+var homeSearch=$("#home-search");
+if(homeSearch)homeSearch.addEventListener("submit",function(e){
   e.preventDefault();
   $("#f-q").value=$("#home-q").value;
   showView("search");renderSearch();
@@ -5233,7 +5238,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeBuy()})
   Object.keys(SUBS).forEach(function(k){fs.innerHTML+='<option value="'+k+'">'+SUBS[k].name+'</option>'});
   fillMascots();syncTermControls();soundOn=loadSoundPref();updateSoundToggle();refreshVoices();
   fillExamSubjects();updateExamInfo();
-  renderStats();renderGradeChips();renderSubjects();renderHot();renderSearch();renderPacks();
+  renderStep();renderSearch();renderPacks();document.body.classList.add("in-flow");
   setTimeout(function(){
     var l=$("#loader");if(l)l.remove();
   },350);
