@@ -3084,24 +3084,40 @@ function refreshVoices(){
   catch(e){cachedVoices=[]}
   return cachedVoices;
 }
-function pickFaVoice(){
-  /* از صداهای فارسی دستگاه، صدای زنانه/دخترانه اگر موجود باشد در اولویت
-     است؛ وگرنه نزدیک‌ترین صدای فارسی با همان سرعت آرام و pitch ملایم. */
+var voicesLoaded=false; /* voiceschanged دست‌کم یک بار آمده یا یک انتظار کامل شده است */
+function voiceLang(v){return String((v&&v.lang)||"").replace(/_/g,"-").toLowerCase()}
+function pickVoiceByLang(prefix){
+  /* در هر زبان، صدای زنانه/دخترانه اگر موجود باشد در اولویت است؛ وگرنه
+     نزدیک‌ترین صدای همان زبان با سرعت آرام و pitch ملایم خواندن. */
   var vs=cachedVoices.length?cachedVoices:refreshVoices();
-  var female=/female|woman|girl|دختر|زن|leila|laila|sara|maryam|fatemeh|zahra|shirin|anahita|ava|darya|yasmin|niloofar|niloufar|parisa|mahsa|elham|azadeh|mona|nadia|samira|farah|mina|roya|setareh|taraneh/i;
-  var male=/male|man|boy|مرد|dariush|reza|mohammad|mohammed|ahmad|hossein|hasan|mehdi|amir|babak|kian|arash|omid|farhad|behzad|kamran|vahid|saeed|majid|hamid/i;
-  var best=null,bestScore=-1;
+  var female=/female|woman|girl|دختر|زن|leila|laila|sara|maryam|fatemeh|zahra|shirin|anahita|ava|darya|yasmin|niloofar|niloufar|parisa|mahsa|elham|azadeh|mona|nadia|samira|farah|mina|roya|setareh|taraneh|salma|layla|amira|hana|noor|nour|rania|dina|huda|mona/i;
+  var male=/male|man|boy|مرد|dariush|reza|mohammad|mohammed|ahmad|hossein|hasan|mehdi|amir|babak|kian|arash|omid|farhad|behzad|kamran|vahid|saeed|majid|hamid|tariq|omar|yusuf|khalid/i;
+  var best=null,bestScore=-1,pattern=new RegExp("^"+prefix+"(-|$)");
   for(var i=0;i<vs.length;i++){
-    var lang=String(vs[i].lang||"").replace(/_/g,"-").toLowerCase();
-    if(!/^fa(-|$)/.test(lang))continue;
+    var lang=voiceLang(vs[i]);
+    if(!pattern.test(lang))continue;
     var name=String(vs[i].name||"");
     var isFemale=female.test(name);
-    var score=(lang==="fa-ir"?10:6)+(isFemale?8:0)
+    var score=(lang===prefix+"-ir"?10:6)+(isFemale?8:0)
       +(!isFemale&&male.test(name)?-8:0)
       +(vs[i].localService?1:0)+(vs[i].default?1:0);
     if(score>bestScore){bestScore=score;best=vs[i]}
   }
   return best;
+}
+function pickFaVoice(){return pickVoiceByLang("fa")}
+function pickSpeechVoice(){
+  /* ترتیب انتخاب: صدای فارسی (زنانه در اولویت)، بعد صدای عربی به‌عنوان
+     جایگزین نزدیک برای خط فارسی، بعد صدای پیش‌فرض دستگاه با lang=fa-IR.
+     نبود صدای فارسی به‌تنهایی خواندن را متوقف نمی‌کند؛ اول تلاش می‌کنیم. */
+  var fa=pickFaVoice();
+  if(fa)return{voice:fa,kind:"fa"};
+  var ar=pickVoiceByLang("ar");
+  if(ar)return{voice:ar,kind:"ar"};
+  var vs=cachedVoices.length?cachedVoices:refreshVoices();
+  for(var i=0;i<vs.length;i++)if(vs[i].default)return{voice:vs[i],kind:"default"};
+  if(vs.length)return{voice:vs[0],kind:"default"};
+  return{voice:null,kind:"none"};
 }
 function setReadBtn(btn,speaking){
   if(!btn)return;
@@ -3115,6 +3131,8 @@ function finishSpeechSession(session){
   if(session.watchdog)clearTimeout(session.watchdog);
   if(session.timer)clearTimeout(session.timer);
   if(session.chunkTimer)clearTimeout(session.chunkTimer);
+  if(session.voiceTimer)clearTimeout(session.voiceTimer);
+  if(session.voicePoll)clearInterval(session.voicePoll);
   setReadBtn(session.btn,false);
   if(speechState.session===session)speechState.session=null;
   if(window.__currentUtterances===session.utterances)window.__currentUtterances=null;
@@ -3127,10 +3145,105 @@ function stopSpeech(){
   if(session)finishSpeechSession(session);
 }
 function speechFailMessage(hasFaVoice){
+  /* این پیام فقط بعد از تلاش واقعی و شروع‌نشدن خواندن نشان داده می‌شود. */
   if(hasFaVoice){
-    toast("خواندن شروع نشد؛ صدای گوشی و حالت بی‌صدا را بررسی کن و دوباره «بخوان» را بزن.",7000);
+    toast("خواندن شروع نشد؛ صدای گوشی و حالت بی‌صدا را بررسی کن و دوباره «بخوان» را بزن.",8000);
   }else{
-    toast("صدای فارسی روی این گوشی فعال نیست. در آیفون: تنظیمات ← دسترس‌پذیری ← محتوای گفتاری ← صداها ← فارسی را دانلود کن؛ بعد دوباره «بخوان» را بزن.",10000);
+    toast("خواندن با صدای این گوشی شروع نشد. اندروید: تنظیمات ← دسترس‌پذیری ← خروجی متن به گفتار ← در Google TTS صدای فارسی را نصب کن. آیفون: تنظیمات ← دسترس‌پذیری ← محتوای گفتاری ← صداها ← فارسی را دانلود کن؛ بعد دوباره «بخوان» را بزن.",14000);
+  }
+}
+function buildUtterances(session,choice){
+  session.voiceKind=choice.kind;
+  if(choice.kind==="fa")session.hasFaVoice=true;
+  session.utterances=session.chunks.map(function(chunk,i){
+    var u=new SpeechSynthesisUtterance(chunk);
+    /* صدای عربی با زبان خودش خوانده می‌شود تا موتور گفتار اندروید آن را رد
+       نکند؛ صدای فارسی و پیش‌فرض دستگاه با lang=fa-IR تلاش می‌شوند. */
+    u.lang=(choice.kind==="ar"&&choice.voice&&choice.voice.lang)?choice.voice.lang:"fa-IR";
+    if(choice.voice)u.voice=choice.voice;
+    u.rate=session.rate;u.pitch=session.pitch;u.volume=1;
+    u.onstart=function(){
+      if(speechState.session!==session||session.stopped)return;
+      session.started=true;
+      if(session.watchdog)clearTimeout(session.watchdog);
+    };
+    u.onend=function(){
+      if(speechState.session!==session||session.stopped)return;
+      session.completedAny=true;
+      advanceSpeech(session,i,session.pauseMs);
+    };
+    u.onerror=function(ev){
+      if(speechState.session!==session||session.stopped)return;
+      var err=ev&&ev.error;
+      if(err==="canceled"||err==="interrupted")return;
+      /* خطای جملهٔ اول پیش از کامل‌شدن هیچ جمله‌ای یعنی خواندن عملاً شروع
+         نشده، حتی اگر onstart آمده باشد؛ تلاش دوباره/پیام از همین‌جا می‌آید. */
+      if(i===0&&!session.completedAny&&
+         (!session.started||Date.now()-(session.chunkStartedAt||0)<2000)){
+        /* اگر صدای انتخابی رد شد، یک بار بدون تعیین صدا و با lang=fa-IR
+           تلاش می‌کنیم تا خود موتور گفتار گوشی صدای مناسب را بردارد. */
+        if(!session.retried&&choice.voice){retrySpeechWithoutVoice(session);return}
+        var hasFa=session.hasFaVoice;
+        finishSpeechSession(session);
+        speechFailMessage(hasFa);
+        return;
+      }
+      /* جملهٔ خراب رد می‌شود و بقیهٔ سؤال و گزینه‌ها کامل خوانده می‌شوند. */
+      advanceSpeech(session,i,session.pauseMs);
+    };
+    return u;
+  });
+  /* ارجاع همهٔ utteranceها تا پایان خواندن نگه داشته می‌شود. */
+  window.__currentUtterances=session.utterances;
+}
+function armSpeechWatchdog(session){
+  if(session.watchdog)clearTimeout(session.watchdog);
+  /* watchdog با مهلت کافی برای راه‌افتادن موتور گفتار اندروید؛ فقط وقتی
+     خواندن واقعاً شروع نشده و دستگاه هم در حال خواندن نیست پیام می‌دهد
+     و هرگز خواندن در حال پخش را قطع نمی‌کند. */
+  session.watchdog=setTimeout(function(){
+    if(speechState.session!==session||session.stopped||session.started)return;
+    var synth=window.speechSynthesis;
+    if(synth&&(synth.speaking||synth.pending)){session.started=true;return}
+    if(!session.retried&&session.voiceKind&&session.voiceKind!=="none"){
+      retrySpeechWithoutVoice(session);return;
+    }
+    var hasFa=session.hasFaVoice;
+    finishSpeechSession(session);
+    speechFailMessage(hasFa);
+  },12000);
+}
+function retrySpeechWithoutVoice(session){
+  if(speechState.session!==session||session.stopped)return;
+  session.retried=true;session.started=false;session.index=0;
+  if(session.watchdog)clearTimeout(session.watchdog);
+  if(session.chunkTimer)clearTimeout(session.chunkTimer);
+  try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
+  session.timer=setTimeout(function(){
+    if(speechState.session!==session||session.stopped)return;
+    buildUtterances(session,{voice:null,kind:"none"});
+    armSpeechWatchdog(session);
+    speakChunk(session,0,session.pauseMs);
+  },300);
+}
+function beginSpeech(session){
+  if(speechState.session!==session||session.stopped)return;
+  refreshVoices();
+  buildUtterances(session,pickSpeechVoice());
+  armSpeechWatchdog(session);
+  if(session.needsCancel){
+    session.needsCancel=false;
+    /* فقط وقتی خواندن قبلی فعال است cancel می‌زنیم و شروع تازه را کمی عقب
+       می‌اندازیم تا cancel خواندن تازه را خراب نکند. */
+    try{window.speechSynthesis.cancel()}catch(e){}
+    session.timer=setTimeout(function(){
+      if(speechState.session!==session||session.stopped)return;
+      speakChunk(session,0,session.pauseMs);
+    },350);
+  }else{
+    /* حالت معمول: بدون cancel و بدون ساختن AudioContext، خواندن با جملهٔ
+       اول شروع می‌شود. */
+    speakChunk(session,0,session.pauseMs);
   }
 }
 function speakText(text,btn,grade){
@@ -3149,88 +3262,56 @@ function speakText(text,btn,grade){
     return;
   }
   var synth=window.speechSynthesis;
-  refreshVoices();
-  var fa=pickFaVoice();
-  /* اگر فهرست صداهای دستگاه معلوم است و صدای فارسی در آن نیست، با صدای
-     زبان دیگر متن فارسی را نامفهوم و تکه‌تکه نمی‌خوانیم؛ پیام روشن می‌دهیم. */
-  if(cachedVoices.length&&!fa){speechFailMessage(false);return}
   var chunks=chunkSpeechText(cleanSpeechText(text));
   if(!chunks.length)return;
   /* کلاس اول: نرم و دخترانه و واضح با سرعت آرام؛ پایه‌های بالاتر کمی تندتر.
      زیر و بمی ملایم و کمی بالاتر است، نه جیغ و مصنوعی. */
   var g=parseInt(grade,10)||1;
-  var rate=g<=1?0.76:(g===2?0.82:0.88);
-  var pitch=g<=1?1.15:(g===2?1.1:1.05);
-  var pauseMs=g<=1?300:(g===2?220:170);
-  var session={btn:btn,utterances:[],index:0,started:false,stopped:false,
-    hasFaVoice:!!fa,watchdog:null,timer:null,chunkTimer:null};
-  chunks.forEach(function(chunk,i){
-    var u=new SpeechSynthesisUtterance(chunk);
-    u.lang="fa-IR";
-    if(fa)u.voice=fa;
-    u.rate=rate;u.pitch=pitch;u.volume=1;
-    u.onstart=function(){
-      if(speechState.session!==session||session.stopped)return;
-      session.started=true;
-      if(session.watchdog)clearTimeout(session.watchdog);
-    };
-    u.onend=function(){
-      if(speechState.session!==session||session.stopped)return;
-      advanceSpeech(session,i,pauseMs);
-    };
-    u.onerror=function(ev){
-      if(speechState.session!==session||session.stopped)return;
-      var err=ev&&ev.error;
-      if(err==="canceled"||err==="interrupted")return;
-      if(i===0&&!session.started){
-        var hasFa=session.hasFaVoice;
-        finishSpeechSession(session);
-        speechFailMessage(hasFa);
-        return;
-      }
-      /* جملهٔ خراب رد می‌شود و بقیهٔ سؤال و گزینه‌ها کامل خوانده می‌شوند. */
-      advanceSpeech(session,i,pauseMs);
-    };
-    session.utterances.push(u);
-  });
-  speechState.session=session;
-  /* ارجاع همهٔ utteranceها تا پایان خواندن نگه داشته می‌شود. */
-  window.__currentUtterances=session.utterances;
-  setReadBtn(btn,true);
-  /* watchdog دیر عمل می‌کند و هرگز خواندن در حال پخش را قطع نمی‌کند:
-     فقط اگر بعد از چند ثانیه هیچ شروعی نبوده و دستگاه هم در حال خواندن
-     نیست، بدون cancel پیام می‌دهد. */
-  session.watchdog=setTimeout(function(){
-    if(speechState.session!==session||session.stopped||session.started)return;
-    if(synth.speaking||synth.pending){session.started=true;return}
-    var hasFa=session.hasFaVoice;
-    finishSpeechSession(session);
-    speechFailMessage(hasFa);
-  },8000);
   var busy=!!current||synth.speaking||synth.pending;
   if(current){current.stopped=true;finishSpeechSession(current)}
-  if(busy){
-    /* فقط وقتی خواندن قبلی فعال است cancel می‌زنیم و شروع تازه را کمی عقب
-       می‌اندازیم تا cancel خواندن تازه را در iOS خراب نکند. */
-    try{synth.cancel()}catch(e){}
-    session.timer=setTimeout(function(){
-      if(speechState.session!==session||session.stopped)return;
-      speakChunk(session,0,pauseMs);
-    },350);
-  }else{
-    /* حالت معمول: بدون cancel و بدون ساختن AudioContext، خواندن همان
-       لحظهٔ لمس کاربر و با جملهٔ اول شروع می‌شود. */
-    speakChunk(session,0,pauseMs);
-  }
+  var session={btn:btn,chunks:chunks,utterances:[],index:0,started:false,
+    stopped:false,hasFaVoice:false,voiceKind:null,retried:false,
+    needsCancel:busy,rate:(g<=1?0.76:(g===2?0.82:0.88)),
+    pitch:(g<=1?1.15:(g===2?1.1:1.05)),pauseMs:(g<=1?300:(g===2?220:170)),
+    watchdog:null,timer:null,chunkTimer:null,voiceTimer:null,voicePoll:null};
+  speechState.session=session;
+  setReadBtn(btn,true);
+  refreshVoices();
+  /* در کروم اندروید فهرست صداها async لود می‌شود: اگر هنوز صدای فارسی در
+     فهرست نیست و voiceschanged نیامده، فوری پیام نمی‌دهیم؛ تا حدود ۱٫۶
+     ثانیه با voiceschanged و بررسی دوره‌ای دوباره صداها را می‌گیریم و بعد
+     با بهترین صدای موجود (فارسی، عربی یا پیش‌فرض) واقعاً تلاش می‌کنیم. */
+  if(pickFaVoice()||voicesLoaded){beginSpeech(session);return}
+  var doneWaiting=function(){
+    if(session.voiceWaitDone)return;
+    session.voiceWaitDone=true;
+    if(session.voicePoll)clearInterval(session.voicePoll);
+    if(session.voiceTimer)clearTimeout(session.voiceTimer);
+    session.voicePoll=null;session.voiceTimer=null;
+    voicesLoaded=true;
+    beginSpeech(session);
+  };
+  session.voicePoll=setInterval(function(){
+    if(speechState.session!==session||session.stopped){
+      clearInterval(session.voicePoll);return;
+    }
+    refreshVoices();
+    if(pickFaVoice())doneWaiting();
+  },200);
+  session.voiceTimer=setTimeout(doneWaiting,1600);
 }
 function speakChunk(session,i,pauseMs){
   if(speechState.session!==session||session.stopped)return;
   var synth=window.speechSynthesis;
   session.index=i;
+  session.chunkStartedAt=Date.now();
   try{
     synth.speak(session.utterances[i]);
   }catch(e){
     if(i===0&&!session.started){
+      if(!session.retried&&session.voiceKind&&session.voiceKind!=="none"){
+        retrySpeechWithoutVoice(session);return;
+      }
       var hasFa=session.hasFaVoice;
       finishSpeechSession(session);
       speechFailMessage(hasFa);
@@ -3261,7 +3342,7 @@ function advanceSpeech(session,i,pauseMs){
 }
 if(window.speechSynthesis){
   refreshVoices();
-  window.speechSynthesis.onvoiceschanged=function(){refreshVoices()};
+  window.speechSynthesis.onvoiceschanged=function(){voicesLoaded=true;refreshVoices()};
 }
 
 /*SOL-START*/
