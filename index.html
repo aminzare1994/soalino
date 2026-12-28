@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%231d5fb8'/%3E%3Cellipse cx='32' cy='37' rx='17' ry='19' fill='%23fff3d6'/%3E%3Ccircle cx='25' cy='33' r='7.6' fill='%23fff'/%3E%3Ccircle cx='39' cy='33' r='7.6' fill='%23fff'/%3E%3Ccircle cx='25.8' cy='34' r='3.5' fill='%2317324f'/%3E%3Ccircle cx='39.8' cy='34' r='3.5' fill='%2317324f'/%3E%3Cpath d='M28.6 40.6 Q32 38.8 35.4 40.6 Q34.4 45.2 32 46.2 Q29.6 45.2 28.6 40.6 Z' fill='%23f59e0b'/%3E%3Ccircle cx='50' cy='14' r='9' fill='%23ffb703' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
 <title>سوالینو | نمونه‌سؤال دبستان و متوسطه اول</title>
 <meta name="description" content="سوالینو؛ نمونه‌سؤال دبستان و متوسطه اول. قسمت‌های مهم و سؤال‌خیز کتاب‌های درسی از پایه اول تا نهم، همراه نمونه‌سؤال شکل‌دار با پاسخ و آزمون آنلاین.">
 <style>
@@ -679,13 +679,152 @@ nav.tabs button{font-size:1.03rem}
   nav.tabs button{font-size:1rem;padding:8px 6px;min-width:0;white-space:nowrap}
   .sound-toggle{padding:8px 9px}
 }
+
+/* ===== official logo lockup + age-graded visual identity =====
+   لوگوی رسمی: نشان مینیمال جغدک ساده‌شده در مربع گرد با گرادیان ملایم و نشان «؟»
+   کنار نوشتهٔ «سوالینو» با فونت تمیز؛ در سربرگ، صفحهٔ اول، پک‌ها، پرداخت و فوتر یکدست.
+   سه سطح سنی: دورهٔ اول دبستان کودکانه‌ترین، دورهٔ دوم میانه، متوسطهٔ اول جوان‌پسند. */
+.logo-lockup{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.logo-mark{width:46px;height:46px;flex:none;display:block;border-radius:14px;box-shadow:0 6px 16px rgba(23,50,79,.16)}
+.logo-word{display:flex;flex-direction:column;line-height:1.3;text-align:right;min-width:0}
+.logo-word b{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:800;font-size:1.34rem;color:var(--ink);letter-spacing:0;white-space:nowrap}
+.logo-word small{font-size:.72rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.logo-lockup.sm .logo-mark{width:40px;height:40px;border-radius:12px}
+.logo-lockup.sm .logo-word b{font-size:1.14rem}
+.logo-lockup.lg .logo-mark{width:64px;height:64px;border-radius:19px}
+.logo-lockup.lg .logo-word b{font-size:1.72rem}
+.logo-lockup.lg .logo-word small{font-size:.82rem}
+.brand{gap:0}
+.loader-logo{display:flex;justify-content:center;margin-bottom:16px}
+.home-logo{display:flex;justify-content:center;margin:2px 0 10px}
+.packs-head{flex-wrap:wrap}
+.footer-logo{margin-bottom:12px}
+.buy-logo{display:flex;justify-content:center;margin-bottom:12px}
+.modal h3{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:800}
+.gateway-head .logo-mark{width:44px;height:44px;margin:0 auto 8px}
+.gateway-head b{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:800}
+
+/* age themes */
+body.age-young{background-image:radial-gradient(rgba(242,96,77,.10) 2px,transparent 2.1px),radial-gradient(rgba(242,183,5,.11) 2px,transparent 2.1px);background-size:30px 30px,42px 42px;background-position:0 0,15px 21px}
+body.age-mid{background-image:radial-gradient(rgba(11,155,131,.08) 1.8px,transparent 1.9px),radial-gradient(rgba(36,112,201,.07) 1.8px,transparent 1.9px);background-size:34px 34px,46px 46px;background-position:0 0,17px 23px}
+body.age-teen{background-image:radial-gradient(rgba(108,92,231,.08) 1.7px,transparent 1.8px),radial-gradient(rgba(18,165,196,.07) 1.7px,transparent 1.8px);background-size:38px 38px,52px 52px;background-position:0 0,19px 26px}
+.age-young{--age-accent:#e8503a;--age-accent2:#f2a007;--age-soft:#fff0ec;--age-line:#ffd9d2;--age-ink:#c93a26}
+.age-mid{--age-accent:#07856f;--age-accent2:#2470c9;--age-soft:#e3f7f1;--age-line:#bfe9dd;--age-ink:#066e5c}
+.age-teen{--age-accent:#6c5ce7;--age-accent2:#0e9bb5;--age-soft:#efecff;--age-line:#ddd6ff;--age-ink:#4c3fd6}
+.age-young .step-title,.age-mid .step-title,.age-teen .step-title{color:var(--age-ink)}
+.age-young .sub-group-title,.age-mid .sub-group-title,.age-teen .sub-group-title{color:var(--age-ink)}
+.step-path{background:var(--age-soft,#e8f3ff);color:var(--age-ink,var(--muted));border-radius:999px;padding:4px 14px}
+.age-young .subject-card,.age-mid .subject-card,.age-teen .subject-card{border-color:var(--age-line)}
+.age-young .subject-card:hover,.age-mid .subject-card:hover,.age-teen .subject-card:hover{border-color:var(--age-accent)}
+.age-young .subject-card{background:linear-gradient(180deg,#fff,#fffaf5)}
+.age-mid .subject-card{background:linear-gradient(180deg,#fff,#f7fcfa)}
+.age-teen .subject-card{background:linear-gradient(180deg,#fff,#faf9ff);border-radius:24px}
+.term-pick.active{background:linear-gradient(135deg,var(--age-accent,#2470c9),var(--age-accent2,#0b9b83));border-color:transparent}
+.btn.coral.start-btn{background:linear-gradient(135deg,var(--age-accent,#f2604d),var(--age-accent2,#e86a2a))}
+.q-progress i{background:linear-gradient(90deg,var(--age-accent2,#0b9b83),var(--age-accent,#2470c9))}
+.age-young .progress i,.age-mid .progress i,.age-teen .progress i{background-image:linear-gradient(45deg,rgba(255,255,255,.35) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.35) 50%,rgba(255,255,255,.35) 75%,transparent 75%),linear-gradient(90deg,var(--age-accent2),var(--age-accent));background-size:18px 18px,100% 100%}
+.q-progress-text{color:var(--age-ink,var(--blue))}
+.age-young .q-card,.age-young .exam-q{border-color:var(--age-line);border-radius:30px}
+.age-mid .q-card,.age-mid .exam-q{border-color:var(--age-line);border-radius:26px}
+.age-teen .q-card,.age-teen .exam-q{border-color:var(--age-line);border-radius:24px}
+.age-mid .q-text{font-family:var(--font-display);font-size:1.2rem;font-weight:600;line-height:1.95}
+.age-teen .q-text{font-family:var(--font-display);font-size:1.16rem;font-weight:600;line-height:1.95}
+.age-mid .opt-btn,.age-mid .opt-label,.age-mid .tf-btn{font-family:var(--font-display);font-size:1.08rem;min-height:58px;border-radius:17px}
+.age-teen .opt-btn,.age-teen .opt-label,.age-teen .tf-btn{font-family:var(--font-display);font-size:1.07rem;min-height:58px;border-radius:17px;padding:13px 16px}
+.age-young .opt-btn:hover:not(:disabled),.age-mid .opt-btn:hover:not(:disabled),.age-teen .opt-btn:hover:not(:disabled){border-color:var(--age-accent);background:var(--age-soft)}
+.age-young .tf-btn:hover:not(:disabled),.age-mid .tf-btn:hover:not(:disabled),.age-teen .tf-btn:hover:not(:disabled){border-color:var(--age-accent);background:var(--age-soft)}
+.exam-mascot.age-young{background:linear-gradient(135deg,#fff,#fff0ec);border-color:#ffd9d2}
+.exam-mascot.age-mid{background:linear-gradient(135deg,#fff,#e3f7f1);border-color:#bfe9dd}
+.exam-mascot.age-teen{background:linear-gradient(135deg,#fff,#efecff);border-color:#ddd6ff}
+.exam-setup.age-young,.exam-setup.age-mid,.exam-setup.age-teen{border-color:var(--age-line)}
+
+/* mascot sizes by age: young biggest, mid neater/smaller, teen friendly */
+.step-mascot .step-title{font-size:clamp(1.55rem,6vw,2.35rem)}
+.step-mascot .mascot-slot.age-young{width:104px;height:104px}
+.step-mascot .mascot-slot.age-mid{width:84px;height:84px}
+.step-mascot .mascot-slot.age-teen{width:90px;height:90px}
+.q-progress-row{display:flex;align-items:center;gap:10px}
+.q-progress-row .mascot-slot.age-young{width:56px;height:56px}
+.q-progress-row .mascot-slot.age-mid{width:48px;height:48px}
+.q-progress-row .mascot-slot.age-teen{width:52px;height:52px}
+.fb-inner .mascot-slot.age-young{width:76px;height:76px}
+.fb-inner .mascot-slot.age-mid{width:62px;height:62px}
+.fb-inner .mascot-slot.age-teen{width:66px;height:66px}
+.exam-mascot .mascot-slot.age-young{width:104px;height:104px}
+.exam-mascot .mascot-slot.age-mid{width:88px;height:88px}
+.exam-mascot .mascot-slot.age-teen{width:94px;height:94px}
+.age-young .end-card .mascot-slot{width:140px;height:140px}
+.age-mid .end-card .mascot-slot{width:118px;height:118px}
+.age-teen .end-card .mascot-slot{width:124px;height:124px}
+.score-box .mascot-slot.age-young{width:132px;height:132px}
+.score-box .mascot-slot.age-mid{width:112px;height:112px}
+.score-box .mascot-slot.age-teen{width:118px;height:118px}
+
+/* mascot motion by age: young lively, mid gentle, teen light */
+.mascot.age-young .m-body{animation:bobYoung 2.2s ease-in-out infinite}
+@keyframes bobYoung{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
+.mascot.age-mid .m-body{animation:bob 3.1s ease-in-out infinite}
+.mascot.age-teen .m-body{animation:bobSoft 4.4s ease-in-out infinite}
+.mascot.age-young.mood-cheer .m-body{animation:jumpBig .68s ease-in-out 3}
+@keyframes jumpBig{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-16px) scale(1.05)}65%{transform:translateY(2px) scale(.98)}}
+.mascot.age-teen.mood-cheer .m-body{animation:jumpSoft .8s ease-in-out 3}
+@keyframes jumpSoft{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-8px) scale(1.02)}65%{transform:translateY(1px) scale(.995)}}
+.mascot.age-young.mood-wave .m-wing-r{animation-duration:1.05s}
+.mascot.age-teen.mood-wave .m-wing-r{animation-duration:1.9s}
+.mascot .m-glass-shine{animation:glassShine 3.6s ease-in-out infinite}
+@keyframes glassShine{0%,100%{opacity:.15}50%{opacity:.7}}
+
+/* grade groups on home: progression visible per period */
+.grade-group-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.grade-group-head h3{margin:0}
+.grade-group-head .mascot-slot.age-young{width:68px;height:68px}
+.grade-group-head .mascot-slot.age-mid{width:56px;height:56px}
+.grade-group-head .mascot-slot.age-teen{width:58px;height:58px}
+.grade-group.age-young h3{color:#c93a26;font-size:1.18rem}
+.grade-group.age-mid h3{color:#066e5c;font-size:1.1rem}
+.grade-group.age-teen h3{color:#4c3fd6;font-size:1.1rem}
+.grade-group.age-young .grade-card{border-color:#ffd9d2;background:linear-gradient(180deg,#fff,#fff3ef);border-radius:30px}
+.grade-group.age-young .grade-card b{color:#e8503a;font-size:2.4rem}
+.grade-group.age-mid .grade-card{border-color:#bfe9dd;background:linear-gradient(180deg,#fff,#f2fbf7)}
+.grade-group.age-mid .grade-card b{color:#07856f}
+.grade-group.age-teen .grade-card{border-color:#ddd6ff;background:linear-gradient(180deg,#fff,#f4f2ff);border-radius:24px}
+.grade-group.age-teen .grade-card b{color:#6c5ce7}
+
+@media (max-width:640px){
+  .hbar{flex-wrap:wrap;row-gap:6px;padding:8px 0}
+  .brand{flex:1 1 100%;justify-content:center}
+  .brand .logo-word{display:flex}
+  .brand .logo-mark{width:42px;height:42px}
+  .brand .logo-word b{font-size:1.22rem}
+  .brand .logo-word small{display:block;font-size:.68rem}
+  nav.tabs{flex:1;min-width:0}
+  nav.tabs button{font-size:.95rem;padding:8px 4px;min-width:0;white-space:nowrap}
+  .step-mascot .mascot-slot.age-young{width:84px;height:84px}
+  .step-mascot .mascot-slot.age-mid{width:70px;height:70px}
+  .step-mascot .mascot-slot.age-teen{width:76px;height:76px}
+  .q-progress-row .mascot-slot.age-young{width:48px;height:48px}
+  .q-progress-row .mascot-slot.age-mid{width:42px;height:42px}
+  .q-progress-row .mascot-slot.age-teen{width:46px;height:46px}
+  .step-wrap .fb-inner .mascot-slot.age-young{width:56px;height:56px}
+  .step-wrap .fb-inner .mascot-slot.age-mid{width:48px;height:48px}
+  .step-wrap .fb-inner .mascot-slot.age-teen{width:52px;height:52px}
+  .exam-mascot .mascot-slot.age-young{width:84px;height:84px}
+  .exam-mascot .mascot-slot.age-mid{width:72px;height:72px}
+  .exam-mascot .mascot-slot.age-teen{width:78px;height:78px}
+  .grade-group-head .mascot-slot.age-young{width:58px;height:58px}
+  .grade-group-head .mascot-slot.age-mid{width:48px;height:48px}
+  .grade-group-head .mascot-slot.age-teen{width:50px;height:50px}
+  .grade-group.age-young .grade-card b{font-size:2rem}
+  .packs-head .logo-word small{display:none}
+}
+
 </style>
 </head>
 <body>
 
 <div id="loader" aria-hidden="true">
   <div class="box">
-    <div class="mark"><span class="mascot-slot" data-mascot="wave:young"></span></div>
+    <div class="loader-logo"><span class="logo-lockup lg"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg><span class="logo-word"><b>سوالینو</b><small>نمونه‌سؤال دبستان و متوسطه اول</small></span></span></div>
     <b>در حال آماده‌سازی نمونه‌سؤال‌ها…</b>
     <div class="skel"></div><div class="skel" style="width:72%"></div><div class="skel" style="width:52%"></div>
   </div>
@@ -720,11 +859,13 @@ nav.tabs button{font-size:1.03rem}
   <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1 2.6 2.6 1a4 4 0 0 1-5.2 4.6L7 22.6a2.1 2.1 0 0 1-3-3l8.5-8.5a4 4 0 0 1 2-4.6z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V5.5z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d5fb8"/><stop offset="1" stop-color="#0a8a76"/></linearGradient><clipPath id="logoClip"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath></defs>
+  <symbol id="i-logo" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#logoGrad)"/><g clip-path="url(#logoClip)"><circle cx="52" cy="8" r="20" fill="#ffffff" opacity=".14"/><circle cx="8" cy="58" r="16" fill="#ffffff" opacity=".10"/><ellipse cx="17" cy="43" rx="6" ry="10" fill="#f2b705" transform="rotate(18 17 43)"/><ellipse cx="47" cy="43" rx="6" ry="10" fill="#f2b705" transform="rotate(-18 47 43)"/><circle cx="25" cy="20" r="5" fill="#fff3d6"/><circle cx="39" cy="20" r="5" fill="#fff3d6"/><ellipse cx="32" cy="37" rx="17" ry="19" fill="#fff3d6"/><ellipse cx="32" cy="47" rx="10" ry="8" fill="#ffffff" opacity=".75"/><circle cx="25" cy="33" r="7.6" fill="#ffffff"/><circle cx="39" cy="33" r="7.6" fill="#ffffff"/><circle cx="25.8" cy="34" r="3.5" fill="#17324f"/><circle cx="39.8" cy="34" r="3.5" fill="#17324f"/><circle cx="27" cy="32.6" r="1.2" fill="#ffffff"/><circle cx="41" cy="32.6" r="1.2" fill="#ffffff"/><path d="M28.6 40.6 Q32 38.8 35.4 40.6 Q34.4 45.2 32 46.2 Q29.6 45.2 28.6 40.6 Z" fill="#f59e0b"/><ellipse cx="19.5" cy="41.5" rx="3" ry="2" fill="#ff9d9d" opacity=".65"/><ellipse cx="44.5" cy="41.5" rx="3" ry="2" fill="#ff9d9d" opacity=".65"/><path d="M20 51 Q32 56 44 51 L44 55 Q32 60 20 55 Z" fill="#f2604d"/></g><circle cx="50" cy="14" r="9" fill="#ffb703" stroke="#ffffff" stroke-width="2.5"/><text x="50" y="19.5" text-anchor="middle" font-size="13" font-weight="800" fill="#17324f" font-family="Vazirmatn,Tahoma,sans-serif">؟</text></symbol>
 </svg>
 
 <header>
   <div class="wrap hbar">
-    <div class="brand"><span class="mark"><span class="mascot-slot" data-mascot="happy:young"></span></span><span class="name"><b>سوالینو</b><small>نمونه‌سؤال دبستان و متوسطه اول</small></span></div>
+    <div class="brand"><span class="logo-lockup"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg><span class="logo-word"><b>سوالینو</b><small>نمونه‌سؤال دبستان و متوسطه اول</small></span></span></div>
     <span class="sample-tag">نسخه نمونه</span>
     <nav class="tabs" aria-label="بخش‌های سایت">
       <button type="button" data-nav="home" class="active"><svg class="ic"><use href="#i-home"/></svg>خانه</button>
@@ -810,7 +951,7 @@ nav.tabs button{font-size:1.03rem}
 
   <!-- PACKS -->
   <section class="view" id="view-packs">
-    <div class="packs-head"><span class="mascot-slot" data-mascot="happy:young"></span><h2 class="sec" style="margin:0">پک‌های سوالینو</h2></div>
+    <div class="packs-head"><span class="logo-lockup"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg><span class="logo-word"><b>سوالینو</b><small>نمونه‌سؤال دبستان و متوسطه اول</small></span></span><h2 class="sec" style="margin:0">پک‌های نمونه‌سؤال</h2></div>
     <p class="sec-sub">پک‌های نمونه‌سؤال دبستان و متوسطه اول سوالینو؛ هر پک شامل قسمت‌های مهم و سؤال‌خیز کتاب، نمونه‌سؤال با پاسخ و توضیح، دسته‌بندی نیم‌سال اول و دوم، سؤال‌های شکل‌دار و آزمون آنلاین همان پایه‌هاست؛ پک کامل دبستان و متوسطه اول هر نه پایه، از اول تا نهم، را پوشش می‌دهد.</p>
     <div class="sample-note"><b>پرداخت تستی ـ پول واقعی کم نمی‌شود.</b> قیمت‌ها نمونه‌اند و خرید فقط در پنل پرداخت تستی انجام می‌شود؛ اطلاعات کارت واقعی از شما گرفته نمی‌شود.</div>
     <div class="packs" id="pack-grid"></div>
@@ -819,7 +960,8 @@ nav.tabs button{font-size:1.03rem}
 
 <footer>
   <div class="wrap">
-    <p style="margin:0 0 6px"><b style="color:var(--ink)">سوالینو</b> — نمونه‌سؤال دبستان و متوسطه اول؛ نسخه نمونه برای آشنایی با محتوا و روند کار.</p>
+    <div class="footer-logo"><span class="logo-lockup"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg><span class="logo-word"><b>سوالینو</b><small>نمونه‌سؤال دبستان و متوسطه اول</small></span></span></div>
+    <p style="margin:0 0 6px">نسخه نمونه برای آشنایی با محتوا و روند کار.</p>
     <p style="margin:0">سؤال‌ها و شکل‌ها اصیل و بر اساس سرفصل‌های رایج کتاب‌های درسی نوشته و کشیده شده‌اند و متن یا تصویر خود کتاب درسی نیستند. قسمت‌های «سؤال‌خیز» بر اساس تکرار رایج این مباحث در امتحان‌های مدرسه مشخص شده‌اند.</p>
     <p style="margin:6px 0 0">مبنای شمارهٔ فصل/درس و صفحه: فهرست و ساختار کتاب‌های درسی چاپ ۱۴۰۴ و ۱۴۰۵. در چاپ‌های دیگر ممکن است صفحه‌ها چند صفحه جابه‌جا شوند؛ هرجا بازهٔ دقیق صفحه قابل راستی‌آزمایی نبوده، کنار آن برچسب «تقریبی» آمده است.</p>
   </div>
@@ -3659,22 +3801,30 @@ function faNum(n){return String(n).replace(/[0-9]/g,function(d){return "۰۱۲۳
 function fmtPrice(n){return faNum(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬"))}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function icon(id){return '<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>'}
+function logoHtml(cls){
+  return '<span class="logo-lockup '+(cls||"")+'"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg>'+
+    '<span class="logo-word"><b>سوالینو</b><small>نمونه‌سؤال دبستان و متوسطه اول</small></span></span>';
+}
 
 /* ---------- original brand mascot «جغدک» + friends (inline SVG, no external request) ----------
    شخصیت اصیل برند است و از هیچ شخصیت دارای حق نشری گرفته نشده است.
    حالت‌ها: happy, wave (دست تکان دادن), cheer (پریدن و ستاره), think, oops (تکان ملایم سر), calm.
-   جوجه‌جغد گرد و تپل زرد کرمی با چشم‌های بزرگ براق، نوک کوچک گرد، لپ صورتی، بال‌های گرد و شال رنگی نشانهٔ سوالینو؛ بدون گوش و نوک تیز. برای متوسطه همان شخصیت با چشم و لپ ملایم‌تر و رنگ شال متفاوت است. */
+   جوجه‌جغد گرد و تپل زرد کرمی با چشم‌های بزرگ براق، نوک کوچک گرد، لپ صورتی، بال‌های گرد و شال رنگی نشانهٔ سوالینو؛ بدون گوش و نوک تیز. ارتقای سنی: دورهٔ اول دبستان تپل‌تر و شادتر با ستارهٔ مو، دورهٔ دوم مرتب‌تر با کتاب کوچک، متوسطهٔ اول دوستانه و جوان‌پسند با عینک و کتاب و رنگ‌های زنده و شیک. */
 function ageOf(g){return g<=3?"young":g<=6?"mid":"teen"}
 function ageClass(g){return "age-"+ageOf(g)+(g===1?" age-g1":"")}
+function setBodyAge(g){
+  document.body.classList.remove("age-young","age-mid","age-teen","age-g1");
+  if(g)ageClass(g).split(" ").forEach(function(c){document.body.classList.add(c)});
+}
 function mascotSVG(mood,age){
   mood=mood||"happy";age=age||"young";
   var mature=(age==="teen");
   var line="#7c4a1e";
-  var body=age==="teen"?"#f8cd4b":"#ffd94f";
-  var wing="#f2a93b",belly="#fff6df";
-  var scarf=age==="young"?"#f2604d":age==="mid"?"#0b9b83":"#2470c9";
-  var scarfDark=age==="young"?"#d94a38":age==="mid"?"#087a66":"#17548f";
-  var eyeR=mature?24:28,pupilR=mature?10:12.5;
+  var body=age==="young"?"#ffd94f":age==="mid"?"#ffcf4d":"#f7c948";
+  var wing=age==="young"?"#f2a93b":age==="mid"?"#eda12f":"#e89b2e",belly="#fff6df";
+  var scarf=age==="young"?"#f2604d":age==="mid"?"#0b9b83":"#6c5ce7";
+  var scarfDark=age==="young"?"#d94a38":age==="mid"?"#087a66":"#4c3fd6";
+  var eyeR=age==="young"?29:age==="mid"?27:25,pupilR=age==="young"?13:age==="mid"?11.5:10.5;
   var lookX=mood==="oops"?-6:2;
   function eye(cx){
     return '<g class="m-eye"><circle cx="'+cx+'" cy="92" r="'+eyeR+'" fill="#fff" stroke="#e8a13a" stroke-width="3"/>'+
@@ -3683,7 +3833,9 @@ function mascotSVG(mood,age){
       '<circle cx="'+(cx+lookX-4)+'" cy="99" r="2.2" fill="#fff" opacity=".9"/></g>';
   }
   var eyes=eye(74)+eye(126);
-  var lashes=mature?"":'<path d="M50 72 Q44 66 38 66 M56 64 Q52 57 46 55 M150 72 Q156 66 162 66 M144 64 Q148 57 154 55" fill="none" stroke="'+line+'" stroke-width="4" stroke-linecap="round"/>';
+  var lashes=age==="teen"?"":age==="mid"
+    ?'<path d="M50 72 Q44 66 38 66 M150 72 Q156 66 162 66" fill="none" stroke="'+line+'" stroke-width="4" stroke-linecap="round"/>'
+    :'<path d="M50 72 Q44 66 38 66 M56 64 Q52 57 46 55 M150 72 Q156 66 162 66 M144 64 Q148 57 154 55" fill="none" stroke="'+line+'" stroke-width="4" stroke-linecap="round"/>';
   var brows="";
   if(mood==="think")brows='<path d="M56 58 Q74 50 92 57 M108 57 Q126 50 144 58" fill="none" stroke="'+line+'" stroke-width="4.5" stroke-linecap="round"/>';
   if(mood==="oops")brows='<path d="M56 54 Q74 62 92 56 M144 54 Q126 62 108 56" fill="none" stroke="'+line+'" stroke-width="4.5" stroke-linecap="round"/>';
@@ -3692,9 +3844,26 @@ function mascotSVG(mood,age){
   else if(mood==="cheer")beak='<ellipse cx="100" cy="117" rx="11" ry="10" fill="#e86a2a" stroke="'+line+'" stroke-width="4"/>'+
     '<ellipse cx="100" cy="122" rx="6" ry="3.6" fill="#ff9d9d"/>';
   else beak='<path d="M89 112 Q100 105 111 112 Q108 124 100 126 Q92 124 89 112 Z" fill="#ff8a3d" stroke="'+line+'" stroke-width="4" stroke-linejoin="round"/>';
-  var cheekOp=age==="young"?.9:age==="mid"?.75:.45;
-  var cheeks='<ellipse cx="47" cy="118" rx="12" ry="8" fill="#ff9d9d" opacity="'+cheekOp+'"/>'+
-    '<ellipse cx="153" cy="118" rx="12" ry="8" fill="#ff9d9d" opacity="'+cheekOp+'"/>';
+  var cheekOp=age==="young"?.95:age==="mid"?.7:.38;
+  var cheekRx=age==="young"?13:age==="mid"?11:9;
+  var cheeks='<ellipse cx="47" cy="118" rx="'+cheekRx+'" ry="8" fill="#ff9d9d" opacity="'+cheekOp+'"/>'+
+    '<ellipse cx="153" cy="118" rx="'+cheekRx+'" ry="8" fill="#ff9d9d" opacity="'+cheekOp+'"/>';
+  var glasses=age!=="teen"?"":'<g class="m-glasses" fill="none" stroke="#17324f" stroke-width="5" stroke-linecap="round">'+
+    '<rect x="48" y="64" width="52" height="48" rx="18" fill="rgba(255,255,255,.10)"/>'+
+    '<rect x="100" y="64" width="52" height="48" rx="18" fill="rgba(255,255,255,.10)"/>'+
+    '<path d="M97 82 Q100 78 103 82 M48 80 L36 74 M152 80 L164 74"/>'+
+    '<path class="m-glass-shine" d="M60 104 L78 72" stroke="#ffffff" stroke-width="5" opacity=".35"/>'+
+    '<path class="m-glass-shine" d="M112 104 L130 72" stroke="#ffffff" stroke-width="5" opacity=".25"/></g>';
+  var book="";
+  if(age==="teen")book='<g class="m-book"><path d="M58 146 Q79 138 100 146 Q121 138 142 146 L142 184 Q121 176 100 184 Q79 176 58 184 Z" fill="#6c5ce7" stroke="'+line+'" stroke-width="4.5" stroke-linejoin="round"/>'+
+    '<path d="M64 150 Q82 143 100 150 Q118 143 136 150 L136 178 Q118 171 100 178 Q82 171 64 178 Z" fill="#ffffff"/>'+
+    '<path d="M100 150 L100 178" stroke="#c9d6e4" stroke-width="3"/>'+
+    '<path d="M71 157 Q84 152 94 156 M71 166 Q84 161 94 165 M106 156 Q116 152 129 157 M106 165 Q116 161 129 166" stroke="#8fb6d9" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>';
+  else if(age==="mid")book='<g class="m-book"><path d="M70 154 Q85 148 100 154 Q115 148 130 154 L130 182 Q115 176 100 182 Q85 176 70 182 Z" fill="#0b9b83" stroke="'+line+'" stroke-width="4" stroke-linejoin="round"/>'+
+    '<path d="M75 157 Q87 152 100 157 Q113 152 125 157 L125 178 Q113 173 100 178 Q87 173 75 178 Z" fill="#ffffff"/>'+
+    '<path d="M100 157 L100 178" stroke="#c9d6e4" stroke-width="2.5"/>'+
+    '<path d="M80 163 Q89 160 95 162 M105 162 Q111 160 120 163" stroke="#8fd8c8" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+  var clip=age!=="young"?"":'<g class="m-clip"><path d="M140 24 Q143 35 154 38 Q143 41 140 52 Q137 41 126 38 Q137 35 140 24 Z" fill="#f2604d" stroke="'+line+'" stroke-width="3.5" stroke-linejoin="round"/><circle cx="140" cy="38" r="3.2" fill="#fff6df"/></g>';
   var scarfSvg='<path d="M52 132 Q100 150 148 132 L148 148 Q100 166 52 148 Z" fill="'+scarf+'" stroke="'+line+'" stroke-width="4.5" stroke-linejoin="round"/>'+
     '<rect x="123" y="145" width="21" height="39" rx="10.5" fill="'+scarfDark+'" stroke="'+line+'" stroke-width="4.5"/>'+
     '<path d="M126 158h15M126 170h15" stroke="#fff6df" stroke-width="4" stroke-linecap="round"/>';
@@ -3721,7 +3890,7 @@ function mascotSVG(mood,age){
     '<path class="m-wing-r"'+wingRStyle+' d="M158 96 Q186 104 184 134 Q182 158 162 160 Q148 132 158 96 Z" fill="'+wing+'" stroke="'+line+'" stroke-width="5" stroke-linejoin="round"/>'+
     '<path d="M35 108 C35 78 50 56 68 46 C62 30 78 20 90 30 C94 16 110 16 114 30 C126 20 142 30 136 46 C154 56 165 80 165 108 C165 146 138 174 100 174 C62 174 35 146 35 108 Z" fill="'+body+'" stroke="'+line+'" stroke-width="5" stroke-linejoin="round"/>'+
     '<ellipse cx="100" cy="152" rx="38" ry="31" fill="'+belly+'"/>'+
-    eyes+lashes+brows+cheeks+beak+scarfSvg+stars+think+'</g></svg>';
+    eyes+lashes+brows+cheeks+beak+glasses+scarfSvg+book+clip+stars+think+'</g></svg>';
 }
 function friendSVG(kind){
   if(kind==="rabbit"){
@@ -3750,7 +3919,7 @@ function friendSVG(kind){
     '<ellipse cx="40" cy="112" rx="9" ry="6" fill="#ffb3a7"/><ellipse cx="120" cy="112" rx="9" ry="6" fill="#ffb3a7"/></g></svg>';
 }
 function mascotSlot(mood,age,cls){
-  return '<span class="mascot-slot '+(cls||"")+'" aria-hidden="true">'+mascotSVG(mood,age)+'</span>';
+  return '<span class="mascot-slot age-'+age+' '+(cls||"")+'" aria-hidden="true">'+mascotSVG(mood,age)+'</span>';
 }
 function fillMascots(){
   $$("[data-mascot]").forEach(function(el){
@@ -3761,8 +3930,10 @@ function fillMascots(){
 }
 function burstHtml(age){
   var pts=[[-52,-38],[-30,-52],[-6,-58],[20,-52],[44,-36],[-58,-8],[56,-10],[-40,14],[42,16],[0,-34]];
-  var cols=["#f2b705","#f2604d","#12a594","#2470c9","#6c5ce7"];
-  var n=(age==="teen")?5:10,out='<span class="burst" aria-hidden="true">';
+  var cols=age==="teen"?["#6c5ce7","#12a5c4","#f2604d","#f2b705","#2470c9"]
+    :age==="mid"?["#0b9b83","#2470c9","#f2b705","#f2604d","#6c5ce7"]
+    :["#f2b705","#f2604d","#12a594","#2470c9","#6c5ce7"];
+  var n=age==="teen"?7:age==="mid"?8:10,out='<span class="burst" aria-hidden="true">';
   for(var i=0;i<n;i++)out+='<span style="--dx:'+pts[i][0]+'px;--dy:'+pts[i][1]+'px;color:'+cols[i%cols.length]+
     ';animation-delay:'+(i*45)+'ms">★</span>';
   return out+'</span>';
@@ -5196,6 +5367,8 @@ function showView(name){
     b.classList.toggle("active",b.getAttribute("data-nav")===name||(name==="detail"&&b.getAttribute("data-nav")==="home"));
   });
   document.body.classList.toggle("in-flow",name==="home"||name==="detail");
+  if(name==="exam")setBodyAge(+$("#e-grade").value||1);
+  else if(name==="search"||name==="packs")setBodyAge(null);
   window.scrollTo(0,0);
 }
 function stepTop(backStep,path){
@@ -5210,13 +5383,17 @@ function renderStep(){
   else renderGradeStep(el);
 }
 function renderGradeStep(el){
+  setBodyAge(null);
   var groups=[1,2,3].map(function(p){
-    return '<div class="grade-group"><h3>'+PERIODS[p].title+'</h3><div class="grade-grid">'+
+    var age=ageOf(PERIODS[p].grades[0]);
+    return '<div class="grade-group age-'+age+'"><div class="grade-group-head">'+
+      mascotSlot(age==="mid"?"happy":"wave",age)+'<h3>'+PERIODS[p].title+'</h3></div><div class="grade-grid">'+
       PERIODS[p].grades.map(function(g){
         return '<button type="button" class="grade-card" data-step-grade="'+g+'"><b>'+faNum(g)+'</b>'+classLabel(g)+'</button>';
       }).join("")+'</div></div>';
   }).join("");
   el.innerHTML='<div class="step-wrap">'+
+    '<div class="home-logo">'+logoHtml("sm")+'</div>'+
     '<div class="step-mascot">'+mascotSlot("wave","young")+
     '<div><h1 class="step-title" style="margin:0">کلاست را انتخاب کن</h1>'+
     '<p>روی کلاست بزن تا مستقیم وارد درس‌ها شوی.</p></div></div>'+groups+'</div>';
@@ -5233,9 +5410,11 @@ function renderSubjectStep(el){
   var subs=subjectsOf(g);
   var main=subs.filter(function(d){return MAIN_SUBS[d.s]});
   var rest=subs.filter(function(d){return !MAIN_SUBS[d.s]});
+  setBodyAge(g);
   el.innerHTML='<div class="step-wrap '+ageClass(g)+'">'+stepTop("grade",classLabel(g))+
-    '<h1 class="step-title">درس را انتخاب کن</h1>'+
-    '<p class="step-sub">روی درس بزن تا وارد انتخاب ترم شوی.</p>'+
+    '<div class="step-mascot">'+mascotSlot("wave",ageOf(g))+
+    '<div><h1 class="step-title" style="margin:0">درس را انتخاب کن</h1>'+
+    '<p>روی درس بزن تا وارد انتخاب ترم شوی.</p></div></div>'+
     '<h2 class="sub-group-title">درس‌های اصلی</h2>'+
     '<div class="subject-grid">'+main.map(function(d){return card(d,true)}).join("")+'</div>'+
     (rest.length?'<h2 class="sub-group-title">بقیهٔ درس‌ها</h2>'+
@@ -5294,10 +5473,12 @@ function renderTermStep(el){
       fchip("hot",df.hot?0:1,"سؤال‌خیز","hot-chip",df.hot)+
       fchip("fig",df.fig?0:1,"شکل‌دار","fig-chip",df.fig)+
       '<button type="button" class="clear-filters" data-clear-detail>حذف همهٔ فیلترها</button></div></div>';
+  setBodyAge(g);
   el.innerHTML='<div class="step-wrap '+ageClass(g)+'">'+
     stepTop("subject",classLabel(g)+" ← "+m.name)+
-    '<h1 class="step-title">'+m.name+' '+classLabel(g)+'</h1>'+
-    '<p class="step-sub">کدام ترم را تمرین می‌کنی؟ بعد «شروع» را بزن؛ سؤال‌ها یکی‌یکی می‌آیند.</p>'+
+    '<div class="step-mascot">'+mascotSlot("wave",ageOf(g))+
+    '<div><h1 class="step-title" style="margin:0">'+m.name+' '+classLabel(g)+'</h1>'+
+    '<p>کدام ترم را تمرین می‌کنی؟ بعد «شروع» را بزن؛ سؤال‌ها یکی‌یکی می‌آیند.</p></div></div>'+
     '<div class="term-grid" role="group" aria-label="انتخاب ترم">'+terms+'</div>'+
     '<button type="button" class="btn coral start-btn" data-start-practice'+(count?"":" disabled")+'>'+
       (count?"شروع تمرین ("+faNum(count)+" سؤال)":"با این انتخاب‌ها سؤالی نیست")+'</button>'+
@@ -5349,7 +5530,7 @@ function startPractice(flashQ){
 function renderQuestion(){
   var d=state.detail;if(!d)return;
   var g=d.g,s=d.s,m=SUBS[s];
-  var el=$("#detail-body");el.className=ageClass(g);
+  var el=$("#detail-body");el.className=ageClass(g);setBodyAge(g);
   var path=classLabel(g)+" ← "+m.name+(state.term?" ← "+(state.term===1?"ترم اول":"ترم دوم"):" ← کل سال");
   if(!state.qList.length||state.qPos>=state.qList.length){
     var answered=Object.keys(state.qState).filter(function(k){return state.qState[k].choice!==undefined||state.qState[k].revealed}).length;
@@ -5393,7 +5574,8 @@ function renderQuestion(){
   }
   var pct=Math.round((state.qPos+1)/state.qList.length*100);
   el.innerHTML='<div class="step-wrap">'+stepTop("term",path)+
-    '<div class="q-progress-text">سؤال '+faNum(state.qPos+1)+' از '+faNum(state.qList.length)+'</div>'+
+    '<div class="q-progress-row">'+mascotSlot("happy",ageOf(g))+
+    '<div class="q-progress-text">سؤال '+faNum(state.qPos+1)+' از '+faNum(state.qList.length)+'</div></div>'+
     '<div class="q-progress"><i style="width:'+pct+'%"></i></div>'+
     '<article class="q-card" id="qcard-'+i+'">'+head+body+tail+'</article>'+
     '<div class="q-nav">'+
@@ -5551,14 +5733,15 @@ function renderSearch(){
 var exam={items:[],answers:[],submitted:false,confirmEmpty:false};
 function renderExamMascot(mood,title,text){
   var g=+$("#e-grade").value||1;
-  $("#e-mascot").innerHTML='<div class="exam-mascot">'+mascotSlot(mood,ageOf(g))+
+  $("#e-mascot").innerHTML='<div class="exam-mascot age-'+ageOf(g)+'">'+mascotSlot(mood,ageOf(g))+
     '<div><b>'+title+'</b><p>'+text+'</p></div></div>';
 }
 function fillExamSubjects(){
   var g=+$("#e-grade").value;
   var setup=$(".exam-setup");if(setup)setup.className="exam-setup "+ageClass(g);
-  renderExamMascot(g<=3?"think":"calm",
-    g===1?"جغدک آماده است!":g<=6?"آماده‌ای؟ با هم شروع می‌کنیم.":"آزمون را تنظیم کن.",
+  setBodyAge(g);
+  renderExamMascot(g<=3?"think":"wave",
+    g===1?"جغدک آماده است!":"آماده‌ای؟ با هم شروع می‌کنیم.",
     g<=3?"نیم‌سال را انتخاب کن، بعد «شروع آزمون» را بزن. دکمهٔ «بخوان» هم کنار هر سؤال هست.":
     "نیم‌سال اول، دوم یا همهٔ سال را انتخاب کن؛ سؤال‌ها تصادفی و بدون تکرار می‌آیند.");
   var opts='<option value="">همهٔ درس‌های '+GRADES[g]+'</option>';
@@ -5633,8 +5816,8 @@ function startExam(){
   $("#e-status").textContent="آزمون تصادفی "+label+" — "+faNum(exam.items.length)+" سؤال بدون تکرار از بانک "+faNum(pool.length)+" سؤالی"+
     (exam.items.length<count?" (همهٔ سؤال‌های موجود با این فیلتر)":"")+
     ". روی هر گزینه کلیک کن؛ همان لحظه درستی یا غلطی پاسخ و توضیحش را می‌بینی و پاسخت ثبت می‌شود.";
-  renderExamMascot(g<=6?"wave":"calm",
-    g===1?"شروع کنیم، قهرمان!":g<=6?"شروع کنیم!":"آزمون شروع شد.",
+  renderExamMascot("wave",
+    g===1?"شروع کنیم، قهرمان!":"شروع کنیم!",
     exam.items.length?"سؤال‌ها را یکی‌یکی جواب بده؛ جغدک کنارت است و پاسخ را لو نمی‌دهد.":
     "با این فیلترها سؤالی نیست؛ نیم‌سال یا فیلترها را عوض کن.");
   var ebody=$("#e-body");ebody.className=ageClass(g);
@@ -5807,7 +5990,9 @@ function renderPacks(){
       '<li>'+icon("i-check")+'دسته‌بندی جدا برای نیم‌سال اول، نیم‌سال دوم و همهٔ سال در تمرین و آزمون</li>'+
       (p.grades.some(function(g){return g<=3})?
         '<li>'+icon("i-check")+'شخصیت «جغدک» و تشویق تصویری و صوتی متناسب سن، با دکمهٔ «بخوان» برای پایه‌های اول تا سوم و دکمهٔ روشن/خاموش صدا</li>':
-        '<li>'+icon("i-check")+'ظاهر ساده و متناسب سن متوسطه، بدون شلوغی کودکانه</li>')+
+        p.grades.some(function(g){return g>=7})?
+        '<li>'+icon("i-check")+'شخصیت دوستانه و جوان‌پسند «جغدک» با عینک و کتاب و فضای رنگی شیک متناسب متوسطه اول</li>':
+        '<li>'+icon("i-check")+'شخصیت مرتب‌تر «جغدک» با کتاب و فضای شاد و جمع‌وجور متناسب دوره دوم دبستان</li>')+
       '</ul>'+
       '<button type="button" class="btn '+(owned?"success":p.featured?"primary":"ghost")+'" data-buy="'+p.id+'">'+
       (owned?"رفتن به پک خریداری‌شده":"خرید "+p.name+" با پرداخت تستی")+'</button></article>';
@@ -5817,7 +6002,7 @@ var buyingPack=null, sampleOrders=[], ownedPacks={};
 var buyState={name:"",mobile:"",orderCode:"",processing:false,step:"form"};
 function testLabel(){return '<span class="test-label">'+icon("i-check")+'پرداخت تستی ـ پول واقعی کم نمی‌شود</span>'}
 function buyHead(title){
-  return '<h3 id="buy-title">'+title+'</h3>'+testLabel();
+  return '<div class="buy-logo">'+logoHtml("sm")+'</div><h3 id="buy-title">'+title+'</h3>'+testLabel();
 }
 function buySummaryHtml(){
   return '<div class="buy-summary">'+
@@ -5878,7 +6063,7 @@ function submitBuy(){
 function renderGateway(){
   buyState.step="gateway";
   $("#buy-body").innerHTML=buyHead("پنل پرداخت تستی")+
-   '<div class="gateway"><div class="gateway-head"><b>درگاه پرداخت تستی</b>'+
+   '<div class="gateway"><div class="gateway-head"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg><b>درگاه پرداخت تستی</b>'+
    '<small>شبیه درگاه بانکی ـ پرداخت تستی ـ پول واقعی کم نمی‌شود</small></div>'+
    '<div class="gateway-body">'+
    '<div class="gateway-amount">'+fmtPrice(buyingPack.price)+' تومان</div>'+
