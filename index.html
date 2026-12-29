@@ -7901,7 +7901,7 @@ function seed(){
     {id:"o-sample-5",code:"TEST-100005",name:"سارا محمدی",mobile:"09121112233",packId:"g2",packName:"پک نقره‌ای پایه دوم",amount:29000,status:"cancelled",access:false,sample:true,createdAt:daysAgo(0)}
   ];
   return {orders:orders,members:members,packOverrides:{},extraQuestions:[],owned:{},
-    settings:{salesOn:true,payOn:true,banner:""},reports:[],stats:{exams:0}};
+    settings:{salesOn:true,payOn:true,banner:""},reports:[],stats:{exams:0},tierSalesResetV1:true};
 }
 function load(){
   try{
@@ -7917,7 +7917,21 @@ function load(){
 function save(d){try{window.localStorage.setItem(LS_KEY,JSON.stringify(d||DB))}catch(e){}}
 var DB=load();
 if(!DB.settings)DB.settings={salesOn:true,payOn:true,banner:""};
+/* تنظیمات ناقص نسخه‌های قبلی نباید فروش را خاموش نشان دهد */
+if(DB.settings.salesOn===undefined)DB.settings.salesOn=true;
+if(DB.settings.payOn===undefined)DB.settings.payOn=true;
+if(DB.settings.banner===undefined)DB.settings.banner="";
 if(!DB.packOverrides)DB.packOverrides={};
+/* مهاجرت یک‌بارهٔ سطح‌ها: وضعیت فروش ذخیره‌شدهٔ قبل از نقره‌ای/طلایی/الماس
+   (فروش یا پرداخت خاموش، یا پک غیرفعال در تست‌های قبلی) نباید دکمهٔ خرید
+   کارت‌های سه سطح را غیرفعال کند. سفارش‌ها، اعضا، گزارش‌ها و دسترسی‌ها
+   حفظ می‌شوند؛ مدیر بعد از این مهاجرت دوباره می‌تواند فروش را خاموش کند. */
+if(!DB.tierSalesResetV1){
+  DB.settings.salesOn=true;DB.settings.payOn=true;
+  DB.packOverrides={};
+  DB.tierSalesResetV1=true;
+  save();
+}
 if(!DB.extraQuestions)DB.extraQuestions=[];
 if(!DB.owned)DB.owned={};
 if(!DB.reports)DB.reports=[];
