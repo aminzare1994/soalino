@@ -4568,6 +4568,7 @@ function finishSpeechSession(session){
   if(session.voiceTimer)clearTimeout(session.voiceTimer);
   if(session.voicePoll)clearInterval(session.voicePoll);
   if(session.recTimer)clearTimeout(session.recTimer);
+  if(session.clipTimer)clearInterval(session.clipTimer);
   if(session.audio){
     /* توقف فوری پخش فایل صوتی و قطع دانلود ادامهٔ آن */
     var au=session.audio;session.audio=null;
@@ -4780,8 +4781,8 @@ function startRecorded(text,btn,g,spec){
   audio.preload="auto";
   var session={kind:"rec",btn:btn,audio:audio,playlist:playlist,pos:0,
     started:false,playedAny:false,stopped:false,failed:false,clipFailedFor:-1,
-    fallbackText:text,grade:g,preload:null,objectUrl:null,priming:false,
-    watchdog:null,timer:null,chunkTimer:null,voiceTimer:null,voicePoll:null,recTimer:null};
+    fallbackText:text,grade:g,preload:null,objectUrl:null,priming:false,clipToken:0,
+    watchdog:null,timer:null,chunkTimer:null,voiceTimer:null,voicePoll:null,recTimer:null,clipTimer:null};
   speechState.session=session;
   audio.onplaying=function(){
     if(speechState.session!==session||session.stopped||session.priming)return;
@@ -4789,9 +4790,8 @@ function startRecorded(text,btn,g,spec){
     if(session.recTimer){clearTimeout(session.recTimer);session.recTimer=null}
   };
   audio.onended=function(){
-    if(speechState.session!==session||session.stopped||session.priming)return;
-    session.pos++;
-    playRecordedClip(session);
+    if(session.priming)return;
+    advanceRecorded(session,session.clipToken);
   };
   audio.onerror=function(){
     if(session.priming)return;
@@ -4824,9 +4824,48 @@ function startRecorded(text,btn,g,spec){
   }
   return true;
 }
+/* رفتن به کلیپ بعدی فقط یک بار برای هر کلیپ انجام می‌شود؛ چه رویداد پایان
+   بیاید، چه نگهبان زیر تشخیص بدهد پخش گیر کرده است. */
+function advanceRecorded(session,token){
+  if(speechState.session!==session||session.stopped)return;
+  if(token!==session.clipToken)return;
+  session.clipToken++;
+  if(session.clipTimer){clearInterval(session.clipTimer);session.clipTimer=null}
+  if(session.recTimer){clearTimeout(session.recTimer);session.recTimer=null}
+  session.pos++;
+  playRecordedClip(session);
+}
+/* نگهبان پایان کلیپ: بعضی مرورگرها پخش را شروع می‌کنند (onplaying می‌آید)
+   ولی onended را نمی‌فرستند یا زمان پخش جلو نمی‌رود؛ بدون این نگهبان دکمه
+   برای همیشه روی «در حال خواندن؛ توقف» می‌ماند. هر ثانیه بررسی می‌شود:
+   اگر کلیپ تمام شده، یا بیش از ۵ ثانیه زمانش جلو نرفته، یا از مدت خودش
+   به‌علاوهٔ حاشیهٔ امن گذشته باشد، به کلیپ بعدی می‌رویم و در انتهای فهرست
+   دکمه به «بخوان» برمی‌گردد. */
+function armClipWatchdog(session,token){
+  if(session.clipTimer)clearInterval(session.clipTimer);
+  var audio=session.audio,lastTime=-1,lastProgress=Date.now(),startedAt=Date.now();
+  session.clipTimer=setInterval(function(){
+    if(speechState.session!==session||session.stopped||token!==session.clipToken){
+      clearInterval(session.clipTimer);session.clipTimer=null;return;
+    }
+    if(!audio||session.audio!==audio)return;
+    var now=Date.now(),t=audio.currentTime||0;
+    if(audio.ended){advanceRecorded(session,token);return}
+    if(t>lastTime+0.05){lastTime=t;lastProgress=now}
+    var dur=audio.duration;
+    if(isFinite(dur)&&dur>0){
+      if(t>=dur-0.05){advanceRecorded(session,token);return}
+      if(now-startedAt>(dur/Math.max(0.1,audio.playbackRate||1)+10)*1000){
+        advanceRecorded(session,token);return;
+      }
+    }else if(now-startedAt>90000){advanceRecorded(session,token);return}
+    if(session.clipPlaying&&now-lastProgress>5000)advanceRecorded(session,token);
+  },1000);
+}
 function playRecordedClip(session){
   if(speechState.session!==session||session.stopped)return;
   if(session.pos>=session.playlist.length){finishSpeechSession(session);return}
+  var token=++session.clipToken;
   var audio=session.audio;
   if(!audio)return;
   var url=clipObjectUrl(session.playlist[session.pos]);
@@ -4844,6 +4883,7 @@ function playRecordedClip(session){
     if(speechState.session===session&&!session.stopped&&!session.clipPlaying)
       recordedFallback(session);
   },7000);
+  armClipWatchdog(session,token);
   var p;
   try{p=audio.play()}catch(e){recordedClipFailed(session);return}
   if(p&&typeof p.catch==="function")p.catch(function(){
@@ -4864,6 +4904,7 @@ function recordedFallback(session){
   session.failed=true;
   var text=session.fallbackText,btn=session.btn,g=session.grade;
   if(session.recTimer)clearTimeout(session.recTimer);
+  if(session.clipTimer){clearInterval(session.clipTimer);session.clipTimer=null}
   if(session.audio){
     var au=session.audio;session.audio=null;
     au.onended=null;au.onerror=null;au.onplaying=null;
